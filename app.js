@@ -53,12 +53,15 @@ function template(goal, test, limit) {
     "", "请把完成项、验证依据和仍需我复核的部分分开写。"].join("\n");
 }
 
-function toki() {
+function toki(waiting = false) {
   const bars = [14,28,50,34,68,42,95,70,38,76,85,43,58,35,48,21,10]
     .map((h,i) => `<i style="--peak:${h}%;--offset:-${i*.15}s"></i>`).join("");
+  const display = waiting
+    ? '<span class="timer">09:41</span><strong class="counter">1 个问题</strong><span class="hint">去 Pebble 或 T3 回答</span><span class="shortcuts">拍照　短片<br>工具　说话</span>'
+    : `<span class="timer">00:08</span><div class="wave">${bars}</div><span class="stamp">口述已转写</span>`;
   return `<div class="machine capture">
     <div class="screen"><div class="bar">● TOKI<span>USB</span></div>
-    <span class="timer">00:08</span><div class="wave">${bars}</div><span class="stamp">口述已转写</span></div>
+    ${display}</div>
     <i class="key"></i><i class="eye"></i><i class="holes"></i></div>`;
 }
 
@@ -101,8 +104,8 @@ function display(focus = false) {
   } else if (stage === 2) {
     phase = "T3 Pebble · 等你回答";
     heading = c.question;
-    device = pebble("等你回答",c.title,"一个问题","等你选择");
-    copy = `<p>${c.why}</p><p>选一项模拟回复，查看对应结果。</p>`;
+    device = `<div class="pair">${toki(true)}${pebble("等你回答",c.title,"查看问题","自己回答")}</div>`;
+    copy = `<p>${c.why}</p><p>Toki 亮屏提示「1 个问题」。在 Pebble 模拟回复后，提醒会自动消失。</p>`;
     actions = c.choices.map((o,i) => option("path" + i, o.label)).join("");
   } else if (stage === 3) {
     phase = "T3 · 示例结果";
