@@ -198,6 +198,7 @@ if (dialog) {
   document.querySelectorAll(".open-maker").forEach(b => {
     b.addEventListener("click", () => dialog.showModal());
   });
+  if (location.hash === "#brief") dialog.showModal();
   dialog.querySelector(".close").addEventListener("click", () => dialog.close());
   const form = el("brief");
   const readBrief = () => template(...["goal","test","limit"].map(k => form.elements[k].value.trim()));
