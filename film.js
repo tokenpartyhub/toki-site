@@ -100,6 +100,22 @@
     if (document.activeElement === player && !document.fullscreenElement) replay.focus({preventScroll:true});
   });
   player.addEventListener("seeking", () => { finish.hidden = true; });
+  // Localizing the headings changes the hero height and can interrupt
+  // the browser's initial smooth scroll to a shared link.
+  const initialHash = location.hash;
+  if (["#film", "#demo", "#origin"].includes(initialHash)) {
+    window.addEventListener("pageshow", event => {
+      if (event.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+      requestAnimationFrame(() => {
+        if (location.hash !== initialHash || window.scrollY !== 0) return;
+        document.querySelector(initialHash)?.scrollIntoView({
+          block: initialHash === "#film" ? "center" : "start",
+          behavior: "instant"
+        });
+      });
+    }, {once:true});
+  }
+
   document.addEventListener("toki-language", language);
   player.controls = false;
   player.tabIndex = -1;
