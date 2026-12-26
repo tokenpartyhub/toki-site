@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ece3">
+  <meta name="description" content="Toki 托奇是一台随身 AI 助手。口述现场问题，用 T3 Pebble 核对草稿、回答关键问题，让电脑上的 T3 执行，再回到现场验收。">
+  <meta property="og:title" content="Toki 托奇 · 随口说的事，也能跟到底。">
+  <meta property="og:description" content="从一句口述到一次验收。在浏览器里试跑 Toki、T3 Pebble 和 T3 的工作流。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/toki-site/assets/toki-r4.jpg">
+  <meta property="og:url" content="https://tokenpartyhub.github.io/toki-site/">
+  <link rel="canonical" href="https://tokenpartyhub.github.io/toki-site/">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Toki 托奇 · 随身 AI 助手 | TokenParty</title>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="toki" viewBox="0 -10 380 164"><path fill="currentColor" d="M0 0h122v26H76v119H46V26H0ZM225 -4h28v85l41-41h35l-48 48 51 57h-36l-43-49v49h-28Z"/><circle cx="153" cy="94" r="42" fill="none" stroke="currentColor" stroke-width="27"/><rect x="346" y="40" width="28" height="105" rx="3" fill="currentColor"/><circle cx="360" cy="8" r="16" fill="#f17439"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5.5 5a1.6 1.6 0 0 1 2.4-1.4l13 7a1.6 1.6 0 0 1 0 2.8l-13 7A1.6 1.6 0 0 1 5.5 19Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5q0-2 2-2h9q1.5 0 2 1"/></symbol>
+  <symbol id="wave" viewBox="0 0 32 24"><path stroke-width="2.8" d="M2 11v2m4-6v10m4-13v16m4-12v8m4-14v20m4-16v12m4-10v8m4-5v2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<a class="skip" href="#intro-text">跳到正文</a>
+<main id="main">
+<div class="intro" id="top">
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Toki 首页"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+    <nav aria-label="主导航">
+      <a href="#demo">体验联动</a><a href="#how">工作原理</a><a href="#progress">项目进展</a>
+    </nav>
+    <a class="sibling" href="https://tokenpartyhub.github.io/t3-pebble/" target="_blank" rel="noopener">T3 Pebble <svg class="icon"><use href="#external"/></svg></a>
+  </header>
+  <div class="hero wrap">
+    <div id="intro-text" class="intro-copy">
+      <div class="eyebrow"><svg class="icon"><use href="#wave"/></svg> Toki 托奇 <span>/</span> 随身 AI 助手</div>
+      <h1>随口说的事，<br>也能跟到底<span>。</span></h1>
+      <p>Toki 记下你在现场发现的问题。用 Pebble 核对任务，交给电脑上的 T3 去做，再带着结果回到现场验收。</p>
+      <div class="actions">
+        <a href="#demo" class="primary"><svg class="icon"><use href="#play"/></svg>试跑一项任务</a>
+        <button class="plain open-maker"><svg class="icon"><use href="#edit"/></svg>写自己的任务</button>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/toki-r4.jpg" width="1536" height="1024" fetchpriority="high" alt="Toki R4 概念机，温白色圆角机身，左侧有竖屏和镜头，右侧是圆形拇指键">
+      <figcaption>R4 <i></i> 机身概念图</figcaption>
+    </figure>
+  </div>
+</div>
+<section class="demo wrap" id="demo" aria-labelledby="demo-title">
+  <div class="heading">
+    <div><div class="micro">01 / WORKFLOW</div><h2 id="demo-title">从一句话，到一次验收。</h2></div>
+    <p>虚构示例。<br>不录音、不连接设备、不执行真实任务。</p>
+  </div>
+  <div class="simulator">
+    <div class="toolbar">
+      <div role="group" aria-label="选择示例任务" id="scenarios">
+        <button aria-pressed="true" data-case="0">重复下单</button>
+        <button aria-pressed="false" data-case="1">会后跟进</button>
+        <button aria-pressed="false" data-case="2">样机调试</button>
+      </div>
+      <button id="reset" class="plain" aria-label="重新演示"><svg class="icon"><use href="#restart"/></svg><span>重来</span></button>
+    </div>
+    <div class="experience">
+      <div class="scene" aria-hidden="true"><div id="device"></div></div>
+      <div class="step">
+        <div class="progressbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="story" aria-live="polite" aria-atomic="true"></div>
+        <div id="controls"></div>
+        <div id="feedback" class="status" role="status"></div>
+        <noscript>请打开 JavaScript 来操作演示。你也可以直接阅读下方的工作原理。</noscript>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="principles" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="thought">
+      <div class="micro">02 / HOW IT WORKS</div>
+      <h2 id="how-title">什么时候，<br>才值得打断你？</h2>
+      <p>看见问题时，先把现场说清楚。工作交出去后，进度留在电脑上。等到需要你做选择，或者有结果值得验证，再把注意力切回来。</p>
+      <a class="inline-link" href="https://tokenpartyhub.github.io/t3-pebble/#demo" target="_blank" rel="noopener">去试试 T3 Pebble <svg class="icon"><use href="#external"/></svg></a>
+    </div>
+    <ol class="roles">
+      <li><b>01</b><div><h3>Toki<span>在现场记下证据</span></h3><p>按住说话，也可以拍照或录一段短片。预览后点发送，Mac 通过 USB 接收，在本机转写语音、识别照片文字。</p></div></li>
+      <li><b>02</b><div><h3>T3 Pebble<span>核对后交办</span></h3><p>选一条 Toki 口述，补上完成标准。核对项目目录和全文，再创建任务。导入只取转写文字，照片和录音留在 Mac。</p></div></li>
+      <li><b>03</b><div><h3>T3<span>在电脑上执行</span></h3><p>Agent 在所选项目里按权限处理任务、运行检查。遇到单个待答问题，Pebble 可以提醒你并提交核对过的回答。权限审批回电脑处理。</p></div></li>
+      <li><b>04</b><div><h3>你<span>回到现场验收</span></h3><p>在 Pebble 对照目标和结果摘录。比如，自动化测试可以证明只写入一笔订单，弱网下的真机表现仍要亲手试一次。</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="more wrap" id="progress" aria-labelledby="more-title">
+  <div class="heading"><div><div class="micro">03 / PROTOTYPE</div><h2 id="more-title">现在能用到哪一步？</h2></div></div>
+  <details open><summary>现在就能体验什么？</summary><p>在网页上试跑示例，或者写一张自己的任务单，复制到已有的 T3 项目里。网页只在当前标签页处理输入，刷新后清空。复制需要你主动点击。</p><button class="inline-link open-maker">写一张任务单 <svg class="icon"><use href="#arrow"/></svg></button></details>
+  <details><summary>两个设备都要有吗？</summary><p>Toki 可以单独配合 Mac 使用。Pebble 也可以先用 Mac 上的独立窗口，查看项目进度和结果。实际联动需要电脑运行 T3、本地桥接和启用了发送的 Pebble 面板。离开电脑时，电脑仍需保持运行和连接。</p></details>
+  <details><summary>设备和 Agent 能看到什么？</summary><p>Mac 上的桥接通过 MCP（模型上下文协议）提供状态、收件箱、媒体读取和屏幕卡片等工具。已授权的客户端可以读取历史媒体。远程发起新采集时，每次都要在 Toki 上按实体键确认，20 秒内没有操作会自动拒绝。启用外部模型后，相关内容可能发送给该服务。</p></details>
+  <details><summary>哪些经过验证，哪些仍在设计？</summary><p>Toki 原型已测试 USB、录音、拍照、短片、朗读和按键确认。口述转成 Pebble 草稿已用真实面板代码和模拟数据测试，双机实物联调仍待完成。R4 机身、电池与磁吸结构在设计评审中，局域网连接仍待完整实测。页面的示例结果和验收按钮用于演示。</p></details>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top" aria-label="回到页首"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <span>by TokenParty</span>
+  <a href="https://github.com/tokenpartyhub/t3-pebble" target="_blank" rel="noopener">T3 Pebble <svg class="icon"><use href="#external"/></svg></a>
+</footer>
+<dialog id="maker" aria-labelledby="maker-title">
+  <form id="brief" method="dialog" autocomplete="off">
+    <button class="close plain" type="button" aria-label="关闭任务单"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="micro">TOKI / TASK</div>
+    <h2 id="maker-title">给 T3 的任务单</h2>
+    <p>写下做什么、做到哪一步。内容留在本页，复制后由你决定发给谁。</p>
+    <label>现场发生了什么？希望做什么？<textarea name="goal" required rows="3" maxlength="210" placeholder="手机弱网下连续点两次提交，出现了两笔订单。请在测试环境复现并修复。"></textarea></label>
+    <label>你会怎样验收？<textarea name="test" required maxlength="110" rows="2" placeholder="两次提交只生成一笔订单，附复现步骤和测试结果。"></textarea></label>
+    <label>哪些事需要先问你？<input name="limit" maxlength="85" placeholder="例如，改数据库结构或上线前先问我。"></label>
+    <details id="review"><summary>核对任务全文</summary><pre></pre></details>
+    <button class="primary" type="submit"><svg class="icon"><use href="#copy"/></svg>复制任务单</button>
+    <div class="status" role="status" id="maker-status"></div>
+  </form>
+</dialog>
+</body>
+</html>
