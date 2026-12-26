@@ -1,27 +1,25 @@
-# Toki 托奇
+# Toki 托奇 · 把电脑里的 AI 带到现场
 
-**Toki 是一台放在工作台边的掌上 AI 终端。** 当 Mac 上的 AI 需要你做决定时，Toki 亮屏提醒。我们的目标是让你单手打开原题，按住说话，核对后直接回答，继续装手上的样机。
+Toki 是一台随身 AI 助手。我们想让你拍下眼前的变化，说一句要做什么，就能把工作交给电脑上熟悉项目的 AI。遇到必须由你判断的事，Toki 再来问你。
 
-[看产品和演示](https://tokenpartyhub.github.io/toki-site/) · [读实测记录](TESTS.md) · [下一轮试测](TRIAL.md)
+[了解 Toki](https://tokenpartyhub.github.io/toki-site/) · [体验周末影展互动示例](https://tokenpartyhub.github.io/toki-site/#demo)
 
-[![Toki R4 圆角机身和拇指键的外观概念图](assets/toki-r4.jpg)](https://tokenpartyhub.github.io/toki-site/#demo)
+[![Toki 随身 AI 助手，产品示意图](assets/toki-r4.jpg)](https://tokenpartyhub.github.io/toki-site/)
 
-*R4 外观概念图。当前原型使用 USB 连接 Mac，尚未发售。*
+## 一张照片之后
 
-## 试试选项之外的答案
+我们在工作台前和 AI 一起做产品时发现，一张随手拍的照片能把几轮文字没说清的事讲明白。可要让 AI 接着做，还得传图、找对话、再交代一次。等人离开电脑，任务又可能停在一句没看到的追问上。
 
-「外壳四角容易开裂。整体加厚，还是维持原样？」
+Toki 想把这两段等待都缩短。跑现场的人可以在事情发生时就交代工作，回到电脑前直接看第一稿。
 
-在[互动演示](https://tokenpartyhub.github.io/toki-site/#demo)里，试着追问「只加固四角可以吗？」。讨论后给原任务留下一句「只加固四角，先出图，别打印」。也可以模拟电脑已经回答，看看旧草稿会怎样处理。网页使用预设对话，不录音，不调用 AI，不连接你的项目。
+## 互动示例 · 一场虚构的周末影展
 
-想从现场的一句话发起新任务，可以体验[与 T3 Pebble 面板协作](https://tokenpartyhub.github.io/toki-site/workflow.html)或[写一张自己的任务单](https://tokenpartyhub.github.io/toki-site/workflow.html#brief)。任务单留在浏览器里，由你决定是否复制。
+观众已经入场，导演却要晚到 20 分钟。如果你是负责人，会先放短片，还是请观众先看展览？
 
-## 现在有多少证据
+[选一次，看看安排怎么变](https://tokenpartyhub.github.io/toki-site/#demo)。流程单、主持人的开场词和场务通知会一起更新。你只需要做现场最重要的那个决定。
 
-- **原型实测**　真实 T3 Code 会话发出一道题，设备显示「1 个问题」。使用者在电脑上回答后，待答数清零。此前也验证了语音、照片、短片回传和中文朗读。
-- **离线验证**　掌上讨论与答题仍在开发，已用模拟设备和模拟会话测试。真实设备、模型和原会话一起运行时能否稳定答对，还需要实测。
-- **下一笔开发投入**　先做一次完整的真机答题实录，再让 5 位硬件开发者完成 20 组手机对照。全部答对且没有错发或重发的前提下，用时中位数相对手机降低至少 30%，才建议扩大试测。这是建议门槛，尚无对照成绩。
+网页通过预设内容展示产品愿景，不录音，也不会向任何人发消息。Toki 尚未发售。
 
-[提供一个值得试测的场景](https://github.com/tokenpartyhub/toki-site/issues/new)时，请只写可公开的工作步骤和遇到的问题，不要贴个人信息、代码、录音或项目截图。
+---
 
-这个仓库托管 Toki 的公开网站、交互示例和试测资料。
+[与 T3 Pebble 协作的更多示例](https://tokenpartyhub.github.io/toki-site/workflow.html) · [写下你的任务](https://tokenpartyhub.github.io/toki-site/workflow.html#brief) · [和我们公开交流](https://github.com/tokenpartyhub/toki-site/issues/new)

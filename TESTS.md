@@ -2,7 +2,7 @@
 
 **最远的一次实机验证**是在 Mac 上的 T3 Code 发出问题，Toki 亮出待答数量，人回到电脑答题，设备清除提醒。下一次要验证的是直接在设备上答题，让原会话收到正确、唯一的答复。
 
-[回到产品页](https://tokenpartyhub.github.io/toki-site/#progress) · [试答示例](https://tokenpartyhub.github.io/toki-site/#demo) · [下一轮试验](TRIAL.md)
+[回到产品页](https://tokenpartyhub.github.io/toki-site/) · [体验影展示例](https://tokenpartyhub.github.io/toki-site/#demo) · [下一轮试验](TRIAL.md)
 
 ## 2026 年 12 月 26 日　同一台原型机上的两类实测
 

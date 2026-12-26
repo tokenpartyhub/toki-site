@@ -4,37 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5eee5">
-  <title>Toki 托奇 · 在手边回答电脑上的 AI | TokenParty</title>
-  <meta name="description" content="Toki 是给开发者的掌上 AI 终端。电脑上的 AI 需要你做决定时，点开原题、按住说话，核对后再回复。试答一道题，查看真机记录和与手机对照的试测计划。">
-  <meta property="og:title" content="Toki 托奇 · AI 等你决定，抬手就能答。">
-  <meta property="og:description" content="AI 问你外壳要不要整体加厚，你想说的却是「只改四角，先出图，别打印」。亲手试试这台掌上终端。">
+  <title>Toki 托奇 · 把电脑里的 AI 带到现场</title>
+  <meta name="description" content="Toki 是一台连接电脑的随身 AI 助手。拍下眼前的变化，说一句想做什么，让熟悉项目的 AI 接着做。看看 Toki 的由来，再试着为一场影展重新安排开场。">
+  <meta property="og:title" content="Toki 托奇 · 把电脑里的 AI 带到现场">
+  <meta property="og:description" content="一张现场照片，一句口述，让电脑上的 AI 开始工作。体验一场临时变动的周末影展。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://tokenpartyhub.github.io/toki-site/assets/toki-r4.jpg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="温白色机身、竖屏、镜头和拇指键。Toki R4 外观概念图。">
+  <meta property="og:image:alt" content="手掌大小的 Toki 随身 AI 助手，产品示意图">
   <meta property="og:url" content="https://tokenpartyhub.github.io/toki-site/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tokenpartyhub.github.io/toki-site/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=04">
-  <script src="decision.js?v=04" defer></script>
+  <link rel="stylesheet" href="style.css?v=cinema1">
+  <script src="decision.js?v=cinema1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
   <symbol id="toki" viewBox="0 -10 380 164"><path fill="currentColor" d="M0 0h122v26H76v119H46V26H0ZM225 -4h28v85l41-41h35l-48 48 51 57h-36l-43-49v49h-28Z"/><circle cx="153" cy="94" r="42" fill="none" stroke="currentColor" stroke-width="27"/><rect x="346" y="40" width="28" height="105" rx="3" fill="currentColor"/><circle cx="360" cy="8" r="16" fill="#f17439"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
   <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5.5 5a1.6 1.6 0 0 1 2.4-1.4l13 7a1.6 1.6 0 0 1 0 2.8l-13 7A1.6 1.6 0 0 1 5.5 19Z" stroke="none" fill="currentColor"/></symbol>
   <symbol id="wave" viewBox="0 0 32 24"><path stroke-width="2.8" d="M2 11v2m4-6v10m4-13v16m4-12v8m4-14v20m4-16v12m4-10v8m4-5v2"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
-  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
-  <symbol id="talk" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l1.9-2.8A8.7 8.7 0 0 1 3 11a9 9 0 1 1 18 0Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></symbol>
-
+  <symbol id="projector" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7l5 3-5 3zm2 10v4m-4 0h8"/></symbol>
+  <symbol id="art" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 7-7 5 5 2-2 4 4"/><circle cx="16" cy="8" r="1.2"/></symbol>
 </svg>
 <a class="skip" href="#intro-text">跳到正文</a>
 <main id="top">
@@ -42,24 +39,23 @@
     <header class="wrap">
       <a class="brand" href="#top" aria-label="Toki 首页"><svg aria-hidden="true"><use href="#toki"/></svg></a>
       <nav aria-label="主导航">
-        <a href="#demo">互动演示</a><a href="#progress">实测进展</a><a href="#how">工作原理</a>
+        <a href="#origin">产品由来</a><a href="#demo">互动示例</a><a href="#value">谁会用它</a>
       </nav>
-      <a class="plan-link" href="#plan">下一步计划 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      <a class="org" href="https://github.com/tokenpartyhub" target="_blank" rel="noopener">TokenParty <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </header>
     <div class="hero wrap">
       <div class="intro-copy" id="intro-text">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg>Toki 托奇 <span>/</span> 开发者的掌上 AI 终端</p>
-        <h1>AI 等你决定，<br>抬手就能答<span>。</span></h1>
-        <p class="lede">你在装样机，Mac 上的 AI 正等你选方案。Toki 在手边亮起。点开原题，按住说话，核对后直接回答，不用回电脑找会话。</p>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg>Toki 托奇 <span>/</span> 随身 AI 助手</p>
+        <h1>把电脑里的 AI，<br>带到现场<span>。</span></h1>
+        <p class="lede">拍下眼前的变化，告诉 Toki 你想做什么。电脑上熟悉项目的 AI 接手工作，需要你拿主意时，Toki 再来问你。</p>
         <div class="actions">
-          <a href="#demo" class="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>试答一道题</a>
-          <a href="#progress" class="link">看实测记录 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#demo" class="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>看互动示例</a>
+          <a href="#origin" class="link">为什么做 Toki <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
-        <p class="readiness"><i></i>真机已能提醒<span></span>掌上答题仅通过离线测试</p>
       </div>
       <figure class="product">
-        <a class="product-link" href="#demo" aria-label="打开 Toki 上的一个模拟问题">
-          <img src="assets/toki-r4.jpg" width="1536" height="1024" fetchpriority="high" alt="Toki R4 机身概念图，温白色圆角机身，左侧有竖屏和镜头，右侧是拇指键">
+        <a class="product-link" href="#demo" aria-label="体验周末影展互动示例">
+          <img src="assets/toki-r4.jpg" width="1536" height="1024" fetchpriority="high" alt="Toki 随身 AI 助手，屏幕亮起，提示有一个问题">
           <svg class="glance" viewBox="0 0 1536 1024" aria-hidden="true">
             <g transform="translate(588 401) rotate(-8)">
               <rect x="-132" y="-53" width="264" height="106" rx="21" fill="#0c3335" stroke="#305553" stroke-width="2"/>
@@ -69,219 +65,136 @@
             </g>
           </svg>
         </a>
-        <figcaption>R4 <i></i>机身概念图</figcaption>
+        <figcaption>Toki <i></i>产品概念图</figcaption>
       </figure>
     </div>
   </div>
 
+  <section id="origin" class="origin wrap" aria-labelledby="origin-title">
+    <div>
+      <p class="kicker"><i></i>产品由来</p>
+      <h2 id="origin-title">灵感来自一张<br>随手拍的照片<span>。</span></h2>
+    </div>
+    <div class="story">
+      <p>我们和 AI 一起做产品时，常想指着眼前的东西说「你看这里」。有一次，几轮对话都没讲清的事，一张照片就说清了。</p>
+      <p>可拍完还得传图、找对话、补说明。等我们转身去忙，又会惦记电脑里的 AI。<strong>它还在做，还是在等我回一句话？</strong></p>
+      <p>后来有一天，电脑里的 AI 提了个问题，手里的 Toki 跟着亮了。屏幕上只有<strong>「1 个问题」</strong>。我们知道，轮到自己了。</p>
+    </div>
+  </section>
+
   <section class="demo" id="demo" aria-labelledby="demo-title">
     <div class="wrap">
-      <div class="section-title">
-        <div>
-          <p class="kicker">01 <span></span> 互动演示</p>
-          <h2 id="demo-title">如果你想说的，选项里没有呢？</h2>
-        </div>
-        <p class="aside">0.4 网页模拟 · 对话为预设示例。<br>不录音，不连接模型或真实设备。</p>
-      </div>
-      <div class="lab" data-shape="base">
-        <figure class="drawing">
-          <div class="drawing-cap"><span>样机外壳</span><span>结构示意</span></div>
-          <svg viewBox="0 0 600 414" class="blueprint" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="side" x2="1" y2="0">
-                <stop stop-color="#145049"/><stop offset=".08" stop-color="#24665b"/><stop offset=".52" stop-color="#184e47"/><stop offset=".63" stop-color="#103c38"/><stop offset="1" stop-color="#0c2b28"/>
-              </linearGradient>
-              <linearGradient id="inside" x2=".5" y2="1">
-                <stop stop-color="#0b2525"/><stop offset="1" stop-color="#265a51"/>
-              </linearGradient>
-              <linearGradient id="edge" x2="1" y2="1">
-                <stop stop-color="#589b89"/><stop offset=".48" stop-color="#306b5c"/><stop offset="1" stop-color="#82b6a7"/>
-              </linearGradient>
-              <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse">
-                <path d="M0 0H12V12" fill="none" stroke="#a6e8cd" stroke-opacity=".19" stroke-width=".75"/>
-              </pattern>
-              <g id="plane">
-                <rect width="290" height="270" rx="41"/>
-              </g>
-              <g id="pier" stroke="#9aceb9" stroke-width="1.35">
-                <path d="M-13 -21v22c0 9 26 9 26 0v-22" fill="#21544b"/>
-                <ellipse rx="13" ry="7" cy="-21" fill="#3c796a"/>
-                <ellipse rx="6" ry="3.3" cy="-21" fill="#0c302e"/>
-                <path d="M0 -33v-28" stroke-dasharray="3 4" opacity=".55"/>
-              </g>
-              <path id="rim" fill-rule="evenodd" d="M41 0H249Q290 0 290 41V229Q290 270 249 270H41Q0 270 0 229V41Q0 0 41 0ZM41 11Q11 11 11 41V229Q11 259 41 259H249Q279 259 279 229V41Q279 11 249 11Z"/>
-              <g id="corner"><path d="M0 64V41Q0 0 41 0H64V13Q16 16 13 64Z"/></g>
-              <clipPath id="cavity"><rect x="11" y="11" width="268" height="248" rx="30"/></clipPath>
-            </defs>
-            <g fill="none" stroke="#a8ccbf" stroke-width="1">
-              <path d="M46 213L275 71 560 194 335 348Z" opacity=".36" stroke-dasharray="4 6"/>
-              <path d="M21 175L343 318M255 30L577 173M13 200L300 22M300 340L586 163" opacity=".38"/>
-            </g>
-            <g transform="matrix(1 .445 -.86 .536 270 49)">
-              <use href="#plane" transform="translate(88 102)" fill="#051e1c" opacity=".65"/>
-              <use href="#plane" transform="translate(63 73)" fill="#123430" stroke="#74ad99" stroke-width="1.4"/>
-              <path d="M0 229V41Q0 0 41 0H249Q290 0 290 41L353 114V302Q353 343 312 343H104Q85 343 74 333L11 260Q0 248 0 229Z" fill="url(#side)" stroke="#9ad5bf" stroke-width="1.5"/>
-              <use href="#plane" transform="translate(56 65)" fill="none" stroke="#75ae9c" opacity=".76"/>
-              <use href="#plane" fill="#0a2928" stroke="#8fc6b6" stroke-width="2"/>
-              <g clip-path="url(#cavity)">
-                <use href="#plane" fill="url(#inside)"/>
-                <rect x="64" y="73" width="268" height="248" rx="30" fill="#174941" stroke="#71a495" stroke-width="1.3"/>
-                <rect x="64" y="73" width="268" height="248" rx="30" fill="url(#mesh)"/>
-                <g fill="none" stroke="#87c7b2" stroke-width="1.4">
-                  <path d="M23 17L76 79M268 20l57 65M18 246l55 64M87 112h143q12 0 12 12v112q0 12-12 12H87q-12 0-12-12V124q0-12 12-12Z" opacity=".6"/>
-                  <path d="M89 179H229M159 123V238" stroke-dasharray="5 5" opacity=".5"/>
-                  <rect x="101" y="149" width="110" height="58" rx="8" stroke-dasharray="3 4"/>
-                  <path d="M126 33h22l16 18h-22zM158 33h22l16 18h-22zM190 33h22l16 18h-22z" fill="#092e2b" opacity=".72"/>
+      <p class="kicker"><i></i>互动示例 <span>/</span> 虚构场景</p>
+      <h2 id="demo-title">导演晚到，影展怎么准时开场？</h2>
+      <p class="setup">你是周末影展的负责人。观众已经入场，导演却要晚到 20 分钟。你拿起 Toki，拍下手边的流程单。</p>
+      <div class="cinema" data-program="original">
+        <figure class="desk">
+          <div class="flyer">
+            <div class="print">
+              <svg role="img" aria-label="周末影展海报。海上落日、群山和归鸟。" viewBox="0 0 420 162" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="sky" x2="0" y2="1">
+                    <stop stop-color="#f9c996"/><stop offset=".93" stop-color="#ffe5b4"/>
+                  </linearGradient>
+                  <pattern id="water" width="22" height="6" patternUnits="userSpaceOnUse">
+                    <path d="M0 1h14m4 3h4" stroke="#09433b" opacity=".4" stroke-width=".6"/>
+                  </pattern>
+                </defs>
+                <path fill="url(#sky)" d="M0 0h420v162H0z"/>
+                <circle cx="317" cy="78" r="54" fill="#f36a36"/>
+                <path d="M0 90L41 82 62 87 86 77 141 102 182 90 212 99 250 82 265 87 281 94 300 91 340 108 387 89 420 84V131H0Z" fill="#e99658"/>
+                <path d="M0 101L57 97 122 114 133 109 162 105 189 111 232 99 257 104 286 116 374 113 397 89 420 98V130H0Z" fill="#528f7c"/>
+                <path d="M0 116h420v46H0z" fill="#bde0be"/>
+                <path d="M0 116h420v46H0z" fill="url(#water)"/>
+                <path d="M279 118h74m-58 4h45m-59 4h43m-15 3h32m-45 5h34m-23 5h19m-10 4h20" stroke="#ffefba" stroke-width="2.4"/>
+                <path d="M0 94L29 89 53 95 67 94 118 109 148 116 181 133 219 138 246 148 268 162H0ZM420 86l-25 9-13 15-17 7-6 6-20 5h81Z" fill="#136154"/>
+                <path d="M0 104L17 103 53 111 75 125 112 132 141 150 186 162H0ZM420 123l-21 3-18 13-19 7-23 16h81Z" fill="#0c3835"/>
+                <g fill="none" stroke="#143b36" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M212 46q6-2 11 2 2-6 9-7m-30 22q4-1 8 1 1-4 6-5m20-28q4 0 7 2 1-4 7-5"/>
                 </g>
-              </g>
-              <use href="#rim" fill="url(#edge)" stroke="#c1f2dc" stroke-width="1.6"/>
-              <use class="whole" href="#rim" fill="#ff9b50" stroke="#ffcf98" stroke-width="6"/>
-              <g class="corners" fill="#ff9e58" stroke="#ffce9d" stroke-width="2">
-                <use href="#corner"/><use href="#corner" transform="translate(290 0) scale(-1 1)"/>
-                <use href="#corner" transform="translate(0 270) scale(1 -1)"/><use href="#corner" transform="translate(290 270) scale(-1 -1)"/>
-              </g>
-            </g>
-            <use href="#pier" x="287" y="133"/><use href="#pier" x="429" y="196"/>
-            <use href="#pier" x="159" y="212"/><use href="#pier" x="299" y="275"/>
-            <g stroke="#a8ddcd" stroke-width="1.5" fill="none">
-              <path d="M225 118l-72-70H60M537 211l28 24v48" opacity=".57"/>
-              <circle r="4" cx="225" cy="118" fill="#acdccf"/>
-              <path d="M126 250l30 14q5 2 5 8v6q0 6-5 4l-30-14q-5-2-5-8v-6q0-6 5-4Z" fill="#082b28"/>
-              <path d="M173 277l24 11m-24-4 24 11m-24-4 24 11" opacity=".75"/>
-              <path d="M385 327l41 40h111" stroke="#ffc28d"/>
-              <circle r="5" cx="385" cy="327" fill="#ff9e58" stroke="#ffce9d"/>
-            </g>
-          </svg>
-          <figcaption id="diagram-caption">橙色标出需要检查的四角</figcaption>
+                <path d="M255 122l7-14v14zm9 0v-9l5 9z" fill="#fffbdf"/>
+                <path d="M252 123h19l-4 3h-12z" fill="#14504a"/>
+              </svg>
+              <div>周末影展<small>WEEKEND CINEMA</small></div>
+            </div>
+            <figcaption><span id="edition">原定流程</span> <span>14:00 – 15:00</span></figcaption>
+            <ol id="schedule" aria-label="影展流程">
+              <li><time>14:00</time><span>导演分享</span></li>
+              <li><time>14:20</time><span>短片放映</span></li>
+              <li><time>14:40</time><span>海报展览</span></li>
+            </ol>
+            <div class="stub" aria-hidden="true"><span>WEEKEND CINEMA</span><i></i></div>
+          </div>
         </figure>
-        <div class="decision">
-          <div class="workspace"><span><i></i> Toki <b>/</b> 外壳打样</span><button type="button" id="restart"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>重来</button></div>
-          <div id="step" aria-live="polite" aria-atomic="true">
-            <p class="phase">AI 正等你回答</p>
-            <h3 tabindex="-1">外壳四角容易开裂。<br>整体加厚，还是维持原样？</h3>
+
+        <div class="conversation">
+          <div id="prompt">
+            <p class="voice"><svg aria-hidden="true" class="icon"><use href="#wave"/></svg>你对 Toki 说</p>
+            <blockquote>“两点二十导演才能到。帮我重排流程，三点还得准时结束。”</blockquote>
+            <div class="response">
+              <p class="speaker">AI 想请你决定</p>
+              <h3 tabindex="-1" id="question">前 20 分钟，先做什么？</h3>
+              <div class="options">
+                <button type="button" data-choice="film"><svg class="icon" aria-hidden="true"><use href="#projector"/></svg>先放短片</button>
+                <button type="button" data-choice="gallery"><svg class="icon" aria-hidden="true"><use href="#art"/></svg>先看展览</button>
+              </div>
+            </div>
           </div>
-          <div id="choices">
-            <noscript>你可以先追问「只加固四角可以吗？」。等讨论清楚，再核对并回复「先出四角加筋的图，别打印」。启用 JavaScript 可以试选其他回答。</noscript>
+          <div id="answer" hidden>
+            <p class="ready"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>流程单已更新</p>
+            <h3 id="result" tabindex="-1" aria-describedby="schedule script message"></h3>
+            <div class="drafts">
+              <div><h4>主持人开场词</h4><p id="script"></p></div>
+              <div><h4>给场务的消息</h4><p id="message"></p></div>
+            </div>
+            <div class="again">
+              <button id="other" type="button"></button>
+              <button id="reset" type="button"><svg aria-hidden="true" class="icon"><use href="#reset-icon"/></svg>重来</button>
+            </div>
           </div>
+          <p class="note">预设演示，不录音、不发送消息。</p>
         </div>
       </div>
+      <noscript>如果选「先放短片」，导演分享就顺延到 14:20。新的流程单、开场词和场务通知会一起准备好，等你确认。</noscript>
     </div>
   </section>
 
-  <section class="evidence wrap" id="progress" aria-labelledby="evidence-title">
-    <div class="section-title">
-      <div>
-        <p class="kicker">02 <span></span> 实测进展</p>
-        <h2 id="evidence-title">真机验证到哪一步了？</h2>
-      </div>
-      <a class="link underline" href="https://github.com/tokenpartyhub/toki-site/blob/main/TESTS.md" target="_blank" rel="noopener">查看测试记录 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  <section class="value wrap" id="value" aria-labelledby="value-title">
+    <div class="value-intro">
+      <p class="kicker"><i></i>我们设想的使用场景</p>
+      <h2 id="value-title">人在现场，<br>工作在电脑上<span>。</span></h2>
+      <p>我们想先服务那些每天都要把现场变化写进方案、排期和清单的人。</p>
     </div>
-    <div class="proof-body">
-      <article class="log">
-        <div class="log-head"><span><i></i> 一次真实提问</span><time datetime="2026-12-26">2026.12.26</time></div>
-        <div class="counts">
-          <div><strong>1</strong><span>设备显示待答</span></div>
-          <svg viewBox="0 0 140 36" aria-hidden="true"><path d="M1 18h138M124 4l15 14-15 14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="18" r="6" fill="currentColor"/></svg>
-          <div><strong>0</strong><span>回答后自动清除</span></div>
-        </div>
-        <p>Mac 上的 AI 在 T3 Code 里提了一个问题，原型机显示「1 个问题」。用户在电脑上回答后，设备待答数回到零。</p>
-        <div class="log-foot">1 台原型机 <b>/</b> 1 个真实问题 <b>/</b> USB 连接</div>
+    <div class="people">
+      <article>
+        <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M6 15a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v7a5 5 0 0 0 0 10v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-6a5 5 0 0 0 0-10Z"/><path d="M33 12v3m0 6v3m0 6v3m0 5v3"/><path class="accent" d="M17 21l9 5-9 5z"/></svg>
+        <div><h3>活动负责人</h3><p>一处临时调整，流程单、主持词和团队通知都要跟着改。交代一次，把时间留给现场的观众。</p></div>
       </article>
-      <div class="milestones">
-        <article>
-          <span class="version">0.3</span>
-          <div><h3>真机已测</h3><p>提醒只显示数量，不公开问题内容。重复刷新同一问题不会反复亮屏。此前还验证了录音、拍照、短片回传和中文朗读。</p></div>
-        </article>
-        <article>
-          <span class="version">0.4</span>
-          <div><h3>离线验证通过</h3><p>47 项自动化测试通过，覆盖多轮讨论、核对答案和拦截重复提交。真机答题、实际模型对话和 T3 回执还要一起验证。</p>
-          <details class="miss"><summary>「出图」被听成「出除」怎么办？</summary><p>用 Mac 合成语音测试「先出图，别打印」，首选转写是「先出除别打印」。正确结果在第 2 个候选里。现在可以换候选或重说，核对无误后再长按发送。人声和现场噪声还要另测。</p></details></div>
-        </article>
-        <article>
-          <span class="version">R4</span>
-          <div><h3>外观设计阶段</h3><p>首图展示预想的圆角机身和拇指键。当前原型使用 USB 供电，电池续航、磁吸固定和无线连接仍待完整实测。</p></div>
-        </article>
-      </div>
+      <article>
+        <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M8 24v19h36V24M5 19l5-11h32l5 11H5Zm0 0v2a7 6 0 0 0 14 0v-2m0 2a7 6 0 0 0 14 0v-2m0 2a7 6 0 0 0 14 0v-2"/><path class="accent" d="M16 43V32h8v11m7-10h6"/></svg>
+        <div><h3>门店运营</h3><p>巡店时拍下空货架，补一句哪些货明天到。走完几家店，回来就能核对按门店分好的补货清单。</p></div>
+      </article>
+      <article>
+        <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M11 6h24l7 7v32H11zM34 6v9h8M18 21h16M18 28h6M18 35h9"/><path class="accent" d="M29 29l4 4 10-11"/></svg>
+        <div><h3>客户经理</h3><p>客户圈出方案里要改的地方，拍下来，再说清哪几条要保留。回到电脑前，直接从审阅新稿开始。</p></div>
+      </article>
     </div>
   </section>
 
-  <section id="how" class="how" aria-labelledby="how-title">
+  <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
-      <p class="kicker">03 <span></span> 工作原理</p>
-      <h2 id="how-title">谁在听，谁在做，谁来拍板？</h2>
-      <div class="roles">
-        <article>
-          <svg class="sketch" aria-hidden="true" viewBox="0 0 90 68">
-            <g transform="rotate(-9 42 34)"><rect x="10" y="6" width="55" height="55" rx="10"/>
-              <rect x="16" y="12" width="24" height="34" rx="4"/><circle cx="21" cy="52" r="2.4"/><circle cx="52" cy="31" r="6"/>
-              <path d="M28 51h10m-10 3h10"/><path class="signal" d="M20 27v5m4-8v11m4-14v16m4-12v8m4-6v4"/>
-            </g>
-          </svg>
-          <h3>Toki 收下现场细节</h3>
-          <p>按住说话，也能拍下卡住的零件。普通录音和照片可以先预览，点发送后才到 Mac。答题时的口述只做临时转写。</p>
-        </article>
-        <article>
-          <svg class="sketch" aria-hidden="true" viewBox="0 0 90 68">
-            <rect x="12" y="9" width="64" height="43" rx="4"/><path d="M12 52 4 58q-1 3 4 3h72q5 0 4-3l-8-6M38 56h12"/>
-            <path class="signal" d="M26 22l8 8-8 8m14 0h15"/><circle cx="65" cy="20" r="3" class="signal"/>
-          </svg>
-          <h3>Mac 上的 AI 执行任务</h3>
-          <p>T3 Code 是运行 AI 任务的工作台。Mac 把需要你回答的问题转给 Toki，普通进度和权限审批留在电脑上。</p>
-        </article>
-        <article>
-          <svg class="sketch" aria-hidden="true" viewBox="0 0 90 68">
-            <path d="M39 48H24L10 58l4-14a15 15 0 0 1-6-12v-7a15 15 0 0 1 15-15h29a15 15 0 0 1 15 15v1M22 24h29m-29 9h15"/>
-            <circle cx="64" cy="46" r="15"/><path class="signal" d="m57 46 5 5 9-10"/>
-          </svg>
-          <h3>你决定怎么答</h3>
-          <p>0.4 默认只读。追问时可以和另一个模型商量，执行任务的 AI 仍在等。只有单独授权、核对原题并长按，才会提交最终答复。</p>
-        </article>
-      </div>
-      <div class="companion">
-        <p><strong>也可以从一句口述开始。</strong>用可选的 T3 Pebble 面板整理草稿，补上验收标准。Mac 上就能用，无需第二台设备。</p>
-        <a href="workflow.html" class="link">体验从口述到验收 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="plan" class="plan" aria-labelledby="plan-title">
-    <div class="wrap plan-inner">
-      <div>
-        <p class="kicker">04 <span></span> 下一轮验证</p>
-        <h2 id="plan-title">手机也能答。<br>值得多带一台吗？</h2>
-        <p class="thesis">一只手扶着零件，另一只手拿起 Toki，看题、按键、说话。我们想知道，即使手机也能从通知直达原题，这块专用小屏和一枚实体键能否让人更快答对。</p>
-        <p class="thesis">下一笔开发 token 先用来跑通真机答题，再和手机对照。用一段连续实录和一份匿名计时表，判断硬件值不值得继续做。</p>
-        <div class="actions">
-          <a class="button" target="_blank" rel="noopener" href="https://github.com/tokenpartyhub/toki-site/issues/new?title=试测场景建议&amp;body=我在做什么%0A%0A哪道问题让我不得不回到电脑前%0A%0A我现在怎么处理%0A%0A（请只填写可公开的内容）">提供一个试测场景 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-        </div>
-        <p class="public-note">前往 GitHub Issues。提交后公开可见，请省略敏感信息。</p>
-      </div>
-      <div class="trial">
-        <div class="trial-head"><h3>手机与 Toki 的对照试验</h3><span>计划中</span></div>
-        <ol>
-          <li><b>01</b><div><h4>先让原题收到正确答案</h4><p>在独立测试项目里，录下从亮屏、语音核对到原会话收到答复的全过程。再测电脑先答、断线和重复点击。</p></div></li>
-          <li><b>02</b><div><h4>5 位硬件开发者，20 组对照</h4><p>每人做 4 组难度相近的任务，交替先用手机或 Toki。从 AI 提问开始，到原题收到正确答案为止，重说和改字都计时。</p></div></li>
-          <li><b>03</b><div><h4>继续投入的建议门槛</h4><p>全部答对，用时中位数比手机至少少 <strong>30%</strong>，错发和重发均为 <strong>0 次</strong>。若手机同样方便，就先改软件，暂缓添硬件。</p></div></li>
-        </ol>
-        <a href="trial.csv" download="Toki-试测记录.csv" class="link"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载空白记录表 <small>CSV</small></a>
-        <a href="https://github.com/tokenpartyhub/toki-site/blob/main/TRIAL.md" target="_blank" rel="noopener" class="link">试测规则 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
-    </div>
-  </section>
-  <section class="questions wrap" aria-labelledby="faq">
-    <h2 id="faq">开始之前</h2>
-    <div>
-      <details><summary>现在可以买到，或直接连我的 T3 吗？</summary><p>Toki 还在原型验证阶段，尚未发售。官网的所有演示都在浏览器里运行，不访问你的项目。你可以<a href="workflow.html#brief">写一张自己的任务单</a>，核对后复制到已有的 AI 会话。</p></details>
-      <details><summary>能离开 Mac 单独使用吗？</summary><p>现阶段需要一台保持运行的 Mac、一台 Toki 原型机和 USB 数据线。Mac 负责转写、连接 T3 和处理回复。T3 Pebble 是可选的配套面板。无线和电池版通过实测后，才适合验证更远的使用距离。</p></details>
-      <details><summary>谁能看到我的语音和问题？</summary><p>默认只提醒数量。0.4 打开原题后才显示正文，讨论录音在 Mac 临时转写。若启用网络模型，每次追问或拟稿前都会询问，确认后才发送原题、选项和本题近期讨论等文字。服务方可能保留文字。你主动发送到普通收件箱的照片和语音可被获授权的客户端读取。</p></details>
-      <details><summary>说错了，或电脑上已经答过了呢？</summary><p>在 0.4 的设计中，语音先转成可以核对的草稿。你可以换候选、重说或退出。提交之前会复查项目、会话、当前运行、题目和选项。电脑已答就撤题，发送结果不明就停下核对。上述机制已做过离线测试。</p></details>
+      <p class="kicker"><i></i>为什么值得随身带</p>
+      <h2 id="closing-title">从「回去再做」，<br>到「回去就能看第一稿」<span>。</span></h2>
+      <p>手机也能拍照。Toki 想省下的是拍完之后的事。按住说话，把照片和要求一起交给手头项目里的 AI，省去在相册、消息和文档之间来回切换的工夫。</p>
+      <a href="https://github.com/tokenpartyhub/toki-site/issues/new?title=我想用%20Toki%20做的事&amp;body=我在什么场合离开电脑%0A%0A回到电脑后，我还得做哪些事%0A%0A我希望%20Toki%20帮我完成什么%0A%0A（请只写可以公开的内容）" target="_blank" rel="noopener" class="button">分享你的场景 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <small>在 GitHub 公开交流</small>
     </div>
   </section>
 </main>
 <footer class="wrap">
   <a class="brand" href="#top" aria-label="返回页首"><svg aria-hidden="true"><use href="#toki"/></svg></a>
   <span>by TokenParty</span>
-  <a href="workflow.html#brief">写任务单</a>
+  <a href="#demo">互动示例</a>
   <a href="https://tokenpartyhub.github.io/t3-pebble/" target="_blank" rel="noopener">T3 Pebble <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
   <a href="https://github.com/tokenpartyhub/toki-site" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
 </footer>

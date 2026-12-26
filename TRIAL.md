@@ -2,7 +2,7 @@
 
 **尚未开展。** 这是一项小样本试测提案。所有人数、时长上限和判断门槛都在试测前提出。当前硬件证据见[原型验证记录](TESTS.md)。
 
-[下载空白记录表](https://tokenpartyhub.github.io/toki-site/trial.csv) · [试答一道题](https://tokenpartyhub.github.io/toki-site/#demo) · [返回下一轮计划](https://tokenpartyhub.github.io/toki-site/#plan)
+[下载空白记录表](https://tokenpartyhub.github.io/toki-site/trial.csv) · [体验影展示例](https://tokenpartyhub.github.io/toki-site/#demo) · [返回产品页](https://tokenpartyhub.github.io/toki-site/)
 
 ## 开始计时之前
 
