@@ -1,7 +1,7 @@
 "use strict";
 
 // Only the fictional, fixed scenarios are rendered as markup.
-const cases = [
+const chineseCases = [
   {
     place: "移动端结算", project: "shop-demo", title: "重复下单",
     voice: "手机上点了两次提交，竟然出了两笔订单。帮我在测试环境复现一下，别动线上。",
@@ -43,22 +43,73 @@ const cases = [
   }
 ];
 
+const englishCases = [
+  {
+    place:"Mobile checkout", project:"shop-demo", title:"Double orders",
+    voice:"I tapped twice on my phone and got two orders. Can you reproduce that in staging? Leave the live site alone.",
+    task:"Reproduce the duplicate order in staging, fix it and add a regression test. Leave production data alone.",
+    check:"One checkout creates one order. A new checkout should still work.",
+    question:"Which cause should we check first?",
+    why:"Both can create duplicate orders. Pick one to test now and keep the other for later.",
+    choices:[
+      {label:"Two quick taps", fix:"Lock the button while the request is in progress.", proof:"Two quick taps sent one request.", fact:"2 taps → 1 request", field:"Try two quick taps on a phone with a slow connection. Check for a single order. Test timeouts separately."},
+      {label:"An automatic retry", fix:"Reuse the original request ID on a retry.", proof:"Two requests with the same ID created one order on the test server.", fact:"2 requests → 1 order", field:"Disconnect the phone during checkout, reconnect and check the order list. Test rapid taps separately."}
+    ],
+    verdict:["One order","Still getting two"]
+  },
+  {
+    place:"Pilot meeting", project:"pilot-week", title:"Pilot plan",
+    voice:"We’ve just wrapped up. I’ll give the pilot group a demo on Wednesday, and we need feedback by Friday. Make a checklist. Don’t send it yet.",
+    task:"Draft a one-page plan for Wednesday’s demo and Friday’s feedback. Keep it local.",
+    check:"List an owner, a deadline and a deliverable for each item. Ask me about unassigned tasks.",
+    question:"Who should collect feedback on Friday?",
+    why:"We know the date. We still need someone to own the follow-up.",
+    choices:[
+      {label:"The product lead", fix:"You run the Wednesday demo. The product lead compiles feedback on Friday.", proof:"Both tasks have an owner, a deadline and a deliverable.", fact:"Friday · One summary", field:"Confirm that the product lead can take this on. The plan is still a draft."},
+      {label:"Each group lead", fix:"You run the Wednesday demo. Each group lead submits a summary on Friday.", proof:"The plan has a row per group with an owner and a feedback link.", fact:"Friday · By group", field:"Check the list of leads and the group assignments. The plan is still a draft."}
+    ],
+    verdict:["Plan confirmed","Reassign tasks"]
+  },
+  {
+    place:"Audio lab", project:"audio-lab", title:"Clipped audio",
+    voice:"The last word cuts off as soon as I let go. Check the recording code on the computer first. Don’t update my device.",
+    task:"Check how recording ends on release. Add tests with simulated audio. Leave the device unchanged.",
+    check:"Show whether the last frame was saved. Include a way to check on the device.",
+    question:"When does the last word go missing?",
+    why:"Short commands and long sentences can end at different points in the audio buffer.",
+    choices:[
+      {label:"After a short command", fix:"Save the incomplete final frame on release.", proof:"The recording kept all 240 input samples.", fact:"240 of 240 samples", field:"After a separately approved update, say “Lights on” three times. Listen for the end of each clip."},
+      {label:"Just after a long sentence", fix:"Finish writing the queued audio before stopping.", proof:"The file retained 10 full frames and one partial frame.", fact:"All 11 frames saved", field:"After a separately approved update, count to ten and release immediately. Listen for the end of “ten.”"}
+    ],
+    verdict:["Full recording","Still cut off"]
+  }
+];
+const {pick} = toki;
+let cases = pick(chineseCases, englishCases);
+
+
 const el = id => document.getElementById(id);
 const icon = key => '<svg aria-hidden="true" class="icon"><use href="#' + key + '"/></svg>';
 let scenario = 0, stage = 0, path = 0, passed = false;
 
 function template(goal, test, limit) {
+  if (document.documentElement.lang === "en") {
+    return ["Task", goal, "", "How to verify", test,
+      ...(limit ? ["", "Ask me first", limit] : []),
+      "", "Report what you finished, the evidence and anything I still need to check separately."].join("\n");
+  }
   return ["要做的事", goal, "", "验收标准", test,
     ...(limit ? ["", "先和我确认", limit] : []),
     "", "请把完成项、验证依据和仍需我复核的部分分开写。"].join("\n");
 }
 
-function toki(waiting = false) {
+function handset(waiting = false) {
   const bars = [14,28,50,34,68,42,95,70,38,76,85,43,58,35,48,21,10]
     .map((h,i) => `<i style="--peak:${h}%;--offset:-${i*.15}s"></i>`).join("");
   const display = waiting
-    ? '<span class="timer">09:41</span><strong class="counter">1 个问题</strong><span class="hint">去 Pebble 或 T3 回答</span><span class="shortcuts">拍照　短片<br>工具　说话</span>'
-    : `<span class="timer">00:08</span><div class="wave">${bars}</div><span class="stamp">口述已转写</span>`;
+    ? pick('<span class="timer">09:41</span><strong class="counter">1 个问题</strong><span class="hint">去 Pebble 或 T3 回答</span><span class="shortcuts">拍照　短片<br>工具　说话</span>',
+      '<span class="timer">09:41</span><strong class="counter">1 question</strong><span class="hint">Reply in Pebble or T3</span><span class="shortcuts">Photo　Clip<br>Tools　Talk</span>')
+    : `<span class="timer">00:08</span><div class="wave">${bars}</div><span class="stamp">${pick("口述已转写","Transcribed")}</span>`;
   return `<div class="machine capture">
     <div class="screen"><div class="bar">● TOKI<span>USB</span></div>
     ${display}</div>
@@ -75,7 +126,7 @@ function pebble(label, heading, top, bottom) {
 function report(c, choice) {
   return `<div class="report"><div class="strip"><span>T3 / ${c.project}</span><span>DEMO</span></div>
     <h4>${c.title}</h4><div>${icon("check")} ${choice.label}</div><div>${icon("check")} ${choice.fact}</div>
-    <em>${stage === 3 ? "等你在现场核对" : passed ? "已核对本次范围" : "仍有问题 · 待跟进"}</em></div>`;
+    <em>${stage === 3 ? pick("等你在现场核对","Ready to check") : passed ? pick("已核对本次范围","Verified") : pick("仍有问题 · 待跟进","Needs follow-up")}</em></div>`;
 }
 
 const primary = (action, label) =>
@@ -87,40 +138,56 @@ const option = (action, label) =>
 
 function display(focus = false) {
   const c = cases[scenario], choice = c.choices[path];
+  const line = (name, text) => `<p><strong>${name}</strong>${text}</p>`;
   let device, phase, heading, copy, actions;
   if (stage === 0) {
     phase = "Toki · " + c.place;
-    heading = "先把现场说清楚。";
-    device = toki();
-    copy = `<blockquote>“${c.voice}”</blockquote><p>你在 Toki 上预览并发送了这条口述。Mac 已转成文字，现在可以从 Pebble 选取它。</p>`;
-    actions = primary("import","导入 Pebble 草稿");
+    heading = pick("先把现场说清楚。","Tell Toki what happened.");
+    device = handset();
+    copy = `<blockquote>“${c.voice}”</blockquote><p>${pick(
+      "你在 Toki 上预览并发送了这条口述。Mac 已转成文字，现在可以从 Pebble 选取它。",
+      "You reviewed the voice note on Toki. Your Mac transcribed it. Now pick it up in Pebble."
+    )}</p>`;
+    actions = primary("import",pick("导入 Pebble 草稿","Draft in Pebble"));
   } else if (stage === 1) {
-    phase = "T3 Pebble · 检查草稿";
-    heading = "把验收标准也写进去。";
-    device = pebble("核对项目",c.title,c.project,"草稿待确认");
-    copy = `<p><strong>项目</strong>${c.project}</p><p><strong>目标</strong>${c.task}</p><p><strong>验收</strong>${c.check}</p>
-      <p>示例已补全验收标准。实际导入只包含转写和回复要求。</p>`;
-    actions = primary("start","确认并模拟创建") + plain("copy","复制草稿","copy");
+    phase = pick("T3 Pebble · 检查草稿","T3 Pebble · Review");
+    heading = pick("把验收标准也写进去。","How will you know it’s done?");
+    device = pebble(pick("核对项目","Project"),c.title,c.project,pick("草稿待确认","Draft"));
+    copy = line(pick("项目","Project"),c.project) + line(pick("目标","Goal"),c.task)
+      + line(pick("验收","Check"),c.check) + `<p>${pick(
+        "示例已补全验收标准。实际导入只包含转写和回复要求。",
+        "This example includes a check. In a real brief, add your own after importing the note."
+      )}</p>`;
+    actions = primary("start",pick("确认并模拟创建","Start demo task")) + plain("copy",pick("复制草稿","Copy draft"),"copy");
   } else if (stage === 2) {
-    phase = "T3 Pebble · 等你回答";
+    phase = pick("T3 Pebble · 等你回答","T3 Pebble · Your turn");
     heading = c.question;
-    device = `<div class="pair">${toki(true)}${pebble("等你回答",c.title,"查看问题","自己回答")}</div>`;
-    copy = `<p>${c.why}</p><p>Toki 亮屏提示「1 个问题」。在 Pebble 模拟回复后，提醒会自动消失。</p>`;
+    device = `<div class="pair">${handset(true)}${pebble(pick("等你回答","Your turn"),c.title,pick("查看问题","Open"),pick("自己回答","Reply"))}</div>`;
+    copy = `<p>${c.why}</p><p>${pick(
+      "Toki 亮屏提示「1 个问题」。在 Pebble 模拟回复后，提醒会自动消失。",
+      "Toki lights up with “1 question.” Answer here to clear the alert."
+    )}</p>`;
     actions = c.choices.map((o,i) => option("path" + i, o.label)).join("");
   } else if (stage === 3) {
-    phase = "T3 · 示例结果";
-    heading = "电脑做完了，现场呢？";
+    phase = pick("T3 · 示例结果","T3 · Sample results");
+    heading = pick("电脑做完了，现场呢？","Does it work in practice?");
     device = report(c,choice);
-    copy = `<p><strong>完成</strong>${choice.fix}</p><p><strong>依据</strong>${choice.proof}</p>
-      <p><strong>复核</strong>${choice.field}</p>`;
+    copy = line(pick("完成","Change"),choice.fix) + line(pick("依据","Evidence"),choice.proof)
+      + line(pick("复核","Verify"),choice.field);
     actions = primary("pass",c.verdict[0]) + plain("fail",c.verdict[1],"restart");
   } else {
-    phase = "现场复核 · " + (passed ? "本次通过" : "继续跟进");
-    heading = passed ? "这一步，可以收尾了。" : "把没解决的部分带回去。";
+    phase = pick("现场复核 · ","Field check · ") + (passed ? pick("本次通过","Passed") : pick("继续跟进","Follow-up"));
+    heading = passed ? pick("这一步，可以收尾了。","You’ve verified this change.") : pick("把没解决的部分带回去。","Tell the AI what’s left.");
     device = report(c,choice);
-    copy = `<p><strong>核对范围</strong>${choice.label}</p><p><strong>现场反馈</strong>${passed ? c.verdict[0] : c.verdict[1]}。</p>
-      <p>${passed ? "把本次选择、验证依据和复核结果放进同一条记录。未覆盖的情况留待下一次验证。" : "把现场反馈、已做的尝试和原始标准放进下一条任务，省去从头解释的时间。"}</p>`;
-    actions = primary("copy",passed ? "复制验收记录" : "复制跟进任务") + plain("again","再试一次","restart");
+    copy = line(pick("核对范围","Scope"),choice.label) + line(pick("现场反馈","Outcome"),c.verdict[passed ? 0 : 1])
+      + `<p>${passed ? pick(
+        "把本次选择、验证依据和复核结果放进同一条记录。未覆盖的情况留待下一次验证。",
+        "Save the decision, evidence and outcome together. Keep untested cases for another pass."
+      ) : pick(
+        "把现场反馈、已做的尝试和原始标准放进下一条任务，省去从头解释的时间。",
+        "Carry the original goal, what you tried and the latest result into the follow-up task."
+      )}</p>`;
+    actions = primary("copy",passed ? pick("复制验收记录","Copy results") : pick("复制跟进任务","Copy follow-up")) + plain("again",pick("再试一次","Try again"),"restart");
   }
 
   el("device").innerHTML = device;
@@ -139,6 +206,15 @@ function display(focus = false) {
 function resultText() {
   const c = cases[scenario], choice = c.choices[path];
   if (stage === 1) return template(c.task, c.check, "");
+  if (document.documentElement.lang === "en") {
+    const lines = [
+      "Demo · " + c.title, "Check · " + c.check, "Scope · " + choice.label,
+      "Attempt · " + choice.fix, "Evidence · " + choice.proof, "Verify · " + choice.field,
+      "Outcome · " + c.verdict[passed ? 0 : 1]
+    ];
+    if (!passed) lines.push("", "Reproduce the issue, explain what remains and propose another check. Keep the original limits.", "Original task · " + c.task);
+    return lines.join("\n");
+  }
   const summary = [
     "【演示记录】" + c.title,
     "原始标准｜" + c.check,
@@ -155,14 +231,14 @@ async function copyText(text, target) {
   target.replaceChildren();
   try {
     await navigator.clipboard.writeText(text);
-    target.textContent = "已复制。请核对项目和内容后再使用。";
+    target.textContent = pick("已复制。请核对项目和内容后再使用。","Copied. Check the project and text before sharing.");
   } catch {
-    target.textContent = "当前窗口无法自动复制，请复制下方已选中的文字。";
+    target.textContent = pick("当前窗口无法自动复制，请复制下方已选中的文字。","Copy the selected text below. Automatic copying is unavailable.");
     const box = document.createElement("textarea");
     box.readOnly = true;
     box.value = text;
     box.rows = 5;
-    box.setAttribute("aria-label","可复制的全文");
+    box.setAttribute("aria-label",pick("可复制的全文","Text to copy"));
     target.append(box);
     box.select();
   }
@@ -192,6 +268,10 @@ el("controls").addEventListener("click", e => {
   display(true);
 });
 display();
+document.addEventListener("toki-language", () => {
+  cases = pick(chineseCases, englishCases);
+  display();
+});
 
 const dialog = el("maker");
 if (dialog) {
@@ -203,18 +283,27 @@ if (dialog) {
   const form = el("brief");
   const readBrief = () => template(...["goal","test","limit"].map(k => form.elements[k].value.trim()));
   const preview = el("review").querySelector("pre");
-  preview.textContent = "填写上面的目标和验收标准，就能在这里核对全文。";
-  form.addEventListener("input", (e) => {
-    preview.textContent = readBrief();
-    e.target.setCustomValidity("");
+  function updatePreview() {
+    const values = ["goal","test","limit"].map(key => form.elements[key]);
+    for (const field of values) field.setCustomValidity("");
+    preview.textContent = values.some(field => field.value.trim())
+      ? readBrief()
+      : pick("填写上面的目标和验收标准，就能在这里核对全文。","Enter your goal and how to verify it to see the full brief.");
     el("maker-status").replaceChildren();
-  });
+  }
+  updatePreview();
+  document.addEventListener("toki-language", updatePreview);
+  form.addEventListener("input", updatePreview);
+  form.addEventListener("invalid", event => {
+    if (event.target.validity.valueMissing)
+      event.target.setCustomValidity(pick("请填写这一项。","Please fill in this field."));
+  }, true);
   form.addEventListener("submit", event => {
     event.preventDefault();
     const fields = form.elements;
     for (const key of ["goal","test"]) {
       if (!fields[key].value.trim()) {
-        fields[key].setCustomValidity("请填写这一项。");
+        fields[key].setCustomValidity(pick("请填写这一项。","Please fill in this field."));
         fields[key].reportValidity();
         return;
       }

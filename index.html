@@ -4,25 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5eee5">
-  <title>Toki 托奇 · 把电脑里的 AI 带到现场</title>
-  <meta name="description" content="Toki 是一台连接电脑的随身 AI 助手。拍下眼前的变化，说一句想做什么，让熟悉项目的 AI 接着做。看看 Toki 的由来，再试着为一场影展重新安排开场。">
-  <meta property="og:title" content="Toki 托奇 · 把电脑里的 AI 带到现场">
-  <meta property="og:description" content="一张现场照片，一句口述，让电脑上的 AI 开始工作。体验一场临时变动的周末影展。">
+  <title data-en="Toki · Take your AI beyond the desk">Toki 托奇 · 把电脑里的 AI 带到现场</title>
+  <meta name="description" content="Toki 是一台连接电脑的随身 AI 助手。拍下眼前的变化，说一句想做什么，让熟悉项目的 AI 接着做。看看 Toki 的由来，再试着为一场影展重新安排开场。" data-en-content="Toki is a pocket AI assistant that connects to the work on your computer. Snap a photo, say what you need and answer questions on the go.">
+  <meta property="og:title" content="Toki 托奇 · 把电脑里的 AI 带到现场" data-en-content="Toki · Take your AI beyond the desk">
+  <meta property="og:description" content="一张现场照片，一句口述，让电脑上的 AI 开始工作。体验一场临时变动的周末影展。" data-en-content="A photo and a few words get your AI to work. Try running a film festival with Toki in your hand.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale" content="zh_CN" data-en-content="en_US">
   <meta property="og:image" content="https://tokenpartyhub.github.io/toki-site/assets/toki-r4.jpg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="手掌大小的 Toki 随身 AI 助手，产品示意图">
+  <meta property="og:image:alt" content="手掌大小的 Toki 随身 AI 助手，产品示意图" data-en-content="A concept image of Toki, a pocket AI assistant">
   <meta property="og:url" content="https://tokenpartyhub.github.io/toki-site/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tokenpartyhub.github.io/toki-site/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=cinema1">
-  <script src="decision.js?v=cinema1" defer></script>
+  <script src="preferences.js?v=1"></script>
+  <link rel="stylesheet" href="style.css?v=screen1">
+  <link rel="stylesheet" href="preferences.css?v=1">
+  <script src="decision.js?v=screen1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <clipPath id="case-outline" clipPathUnits="objectBoundingBox">
+    <path transform="scale(.000651041667 .0009765625)" d="M318 259C307 174 351 122 433 110L936 40C1024 27 1091 79 1105 170L1184 672C1196 757 1157 824 1071 840L549 921C463 932 405 887 392 801L340 431Q337 429 336 421L328 362Q327 356 330 353Z"/>
+  </clipPath>
+  <symbol id="power" viewBox="0 0 30 18"><rect x="1" y="2" width="24" height="14" rx="4"/><rect x="4" y="5" width="16" height="8" rx="1" stroke="none" fill="currentColor"/><path d="M28 7v4"/></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path d="M8 8a5 5 0 1 1 9-3M11 14V6a1.6 1.6 0 1 1 3.2 0v4.1l1.1-.6Q17 9 18 10.6l1-.1q2 0 2 2v4q0 5-4 5H13q-1.7 0-3.3-1.6l-5.2-6q-1.1-2.4 1.4-2.7L11 14Z"/></symbol>
   <symbol id="toki" viewBox="0 -10 380 164"><path fill="currentColor" d="M0 0h122v26H76v119H46V26H0ZM225 -4h28v85l41-41h35l-48 48 51 57h-36l-43-49v49h-28Z"/><circle cx="153" cy="94" r="42" fill="none" stroke="currentColor" stroke-width="27"/><rect x="346" y="40" width="28" height="105" rx="3" fill="currentColor"/><circle cx="360" cy="8" r="16" fill="#f17439"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
   <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
@@ -33,65 +40,68 @@
   <symbol id="projector" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7l5 3-5 3zm2 10v4m-4 0h8"/></symbol>
   <symbol id="art" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 7-7 5 5 2-2 4 4"/><circle cx="16" cy="8" r="1.2"/></symbol>
 </svg>
-<a class="skip" href="#intro-text">跳到正文</a>
+<a class="skip" href="#intro-text" data-en="Skip to content">跳到正文</a>
 <main id="top">
   <div class="intro">
     <header class="wrap">
-      <a class="brand" href="#top" aria-label="Toki 首页"><svg aria-hidden="true"><use href="#toki"/></svg></a>
-      <nav aria-label="主导航">
-        <a href="#origin">产品由来</a><a href="#demo">互动示例</a><a href="#value">谁会用它</a>
+      <a class="brand" href="#top" aria-label="Toki 首页" data-en-aria-label="Toki home"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+      <nav aria-label="主导航" data-en-aria-label="Main menu">
+        <a href="#origin" data-en="Our story">产品由来</a><a href="#demo" data-en="Try Toki">互动示例</a><a href="#value" data-en="Who it’s for">谁会用它</a>
       </nav>
-      <a class="org" href="https://github.com/tokenpartyhub" target="_blank" rel="noopener">TokenParty <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <div class="utilities">
+        <div class="preferences"></div>
+        <a class="org" href="https://github.com/tokenpartyhub" target="_blank" rel="noopener">TokenParty <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
     </header>
     <div class="hero wrap">
       <div class="intro-copy" id="intro-text">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg>Toki 托奇 <span>/</span> 随身 AI 助手</p>
-        <h1>把电脑里的 AI，<br>带到现场<span>。</span></h1>
-        <p class="lede">拍下眼前的变化，告诉 Toki 你想做什么。电脑上熟悉项目的 AI 接手工作，需要你拿主意时，Toki 再来问你。</p>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg><span data-en="Toki · Pocket AI assistant">Toki 托奇 / 随身 AI 助手</span></p>
+        <h1><span data-en="Take your AI">把电脑里的 AI，</span><br><span data-en="beyond the desk">带到现场</span><span class="period" data-en=".">。</span></h1>
+        <p class="lede" data-en="Snap a photo. Tell Toki what needs to change. The AI on your computer already knows the project and gets to work. When it needs a decision, Toki asks you.">拍下眼前的变化，告诉 Toki 你想做什么。电脑上熟悉项目的 AI 接手工作，需要你拿主意时，Toki 再来问你。</p>
         <div class="actions">
-          <a href="#demo" class="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>看互动示例</a>
-          <a href="#origin" class="link">为什么做 Toki <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#demo" class="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Try the demo">看互动示例</span></a>
+          <a href="#origin" class="link"><span data-en="Our story">为什么做 Toki</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
       <figure class="product">
-        <a class="product-link" href="#demo" aria-label="体验周末影展互动示例">
-          <img src="assets/toki-r4.jpg" width="1536" height="1024" fetchpriority="high" alt="Toki 随身 AI 助手，屏幕亮起，提示有一个问题">
-          <svg class="glance" viewBox="0 0 1536 1024" aria-hidden="true">
-            <g transform="translate(588 401) rotate(-8)">
-              <rect x="-132" y="-53" width="264" height="106" rx="21" fill="#0c3335" stroke="#305553" stroke-width="2"/>
-              <circle cx="-99" cy="0" r="7" fill="#ffb56f"/>
-              <text x="-76" y="14" font-size="41" font-weight="600" fill="#fff8e9">1 个问题</text>
-              <path d="M95 -11l11 11 -11 11" stroke="#a1c8c2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/>
-            </g>
-          </svg>
-        </a>
-        <figcaption>Toki <i></i>产品概念图</figcaption>
+        <div class="handset" data-unit="hero">
+          <div class="shell"><img src="assets/toki-r4.jpg" width="1536" height="1024" alt="" fetchpriority="high"></div>
+          <div class="device-ui" aria-live="polite" role="group" aria-label="Toki 互动屏幕" data-en-aria-label="Interactive Toki screen"></div>
+        </div>
+        <figcaption>Toki <i></i><span data-en="Concept render">产品概念图</span></figcaption>
       </figure>
     </div>
   </div>
 
   <section id="origin" class="origin wrap" aria-labelledby="origin-title">
     <div>
-      <p class="kicker"><i></i>产品由来</p>
-      <h2 id="origin-title">灵感来自一张<br>随手拍的照片<span>。</span></h2>
+      <p class="kicker"><i></i><span data-en="Our story">产品由来</span></p>
+      <h2 id="origin-title"><span data-en="It started with">灵感来自一张</span><br><span data-en="one photo">随手拍的照片</span><span class="period" data-en=".">。</span></h2>
     </div>
     <div class="story">
-      <p>我们和 AI 一起做产品时，常想指着眼前的东西说「你看这里」。有一次，几轮对话都没讲清的事，一张照片就说清了。</p>
-      <p>可拍完还得传图、找对话、补说明。等我们转身去忙，又会惦记电脑里的 AI。<strong>它还在做，还是在等我回一句话？</strong></p>
-      <p>后来有一天，电脑里的 AI 提了个问题，手里的 Toki 跟着亮了。屏幕上只有<strong>「1 个问题」</strong>。我们知道，轮到自己了。</p>
+      <p data-en="Working with AI at our bench, we kept wanting to point and say, “Look at this.” One day a quick photo explained what several rounds of typing couldn’t.">我们和 AI 一起做产品时，常想指着眼前的东西说「你看这里」。有一次，几轮对话都没讲清的事，一张照片就说清了。</p>
+      <p><span data-en="We still had to send the photo, find the right chat and explain what to do. Back at the bench, we kept wondering, ">可拍完还得传图、找对话、补说明。等我们转身去忙，又会惦记电脑里的 AI。</span><strong data-en="“Is the AI still working, or is it waiting for me?”">它还在做，还是在等我回一句话？</strong></p>
+      <p><span data-en="Then one day our AI asked a question and Toki lit up in our hand. Just two words. ">后来有一天，电脑里的 AI 提了个问题，手里的 Toki 跟着亮了。屏幕上只有</span><strong data-en="“One question.”">「1 个问题」</strong><span data-en=" We knew it was our turn.">。我们知道，轮到自己了。</span></p>
     </div>
   </section>
 
   <section class="demo" id="demo" aria-labelledby="demo-title">
     <div class="wrap">
-      <p class="kicker"><i></i>互动示例 <span>/</span> 虚构场景</p>
-      <h2 id="demo-title">导演晚到，影展怎么准时开场？</h2>
-      <p class="setup">你是周末影展的负责人。观众已经入场，导演却要晚到 20 分钟。你拿起 Toki，拍下手边的流程单。</p>
+      <p class="kicker"><i></i><span data-en="Interactive demo">互动示例</span> <span class="divider">/</span> <span data-en="Fictional scenario">虚构场景</span></p>
+      <h2 id="demo-title" data-en="The director’s late. Can the show start on time?">导演晚到，影展怎么准时开场？</h2>
+      <p class="setup" data-en="The audience is seated. You take a photo of the program and tell Toki, “The director will be 20 minutes late. Rearrange the show so we still finish at three.”">观众已经入场。你拍下流程单，告诉 Toki「导演晚到 20 分钟，帮我重排一下，三点准时结束。」</p>
       <div class="cinema" data-program="original">
+        <div class="console">
+          <div class="handset" data-unit="demo">
+            <div class="shell"><img src="assets/toki-r4.jpg" width="1536" height="1024" alt="" loading="lazy"></div>
+            <div class="device-ui" aria-live="polite" role="group" aria-label="Toki 互动屏幕" data-en-aria-label="Interactive Toki screen"></div>
+          </div>
+          <p class="guide"><svg class="icon" aria-hidden="true"><use href="#hand"/></svg><span id="guide"></span></p>
+        </div>
         <figure class="desk">
-          <div class="flyer">
+          <div class="flyer" aria-live="polite">
             <div class="print">
-              <svg role="img" aria-label="周末影展海报。海上落日、群山和归鸟。" viewBox="0 0 420 162" preserveAspectRatio="xMidYMid slice">
+              <svg role="img" aria-label="周末影展海报。海上落日、群山和归鸟。" data-en-aria-label="Weekend Cinema poster with a sunset over the water." viewBox="0 0 420 162" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <linearGradient id="sky" x2="0" y2="1">
                     <stop stop-color="#f9c996"/><stop offset=".93" stop-color="#ffe5b4"/>
@@ -115,87 +125,65 @@
                 <path d="M255 122l7-14v14zm9 0v-9l5 9z" fill="#fffbdf"/>
                 <path d="M252 123h19l-4 3h-12z" fill="#14504a"/>
               </svg>
-              <div>周末影展<small>WEEKEND CINEMA</small></div>
+              <div><span data-en="Weekend">周末影展</span><small data-en="CINEMA">WEEKEND CINEMA</small></div>
             </div>
             <figcaption><span id="edition">原定流程</span> <span>14:00 – 15:00</span></figcaption>
-            <ol id="schedule" aria-label="影展流程">
+            <ol id="schedule" aria-label="影展流程" data-en-aria-label="Festival program">
               <li><time>14:00</time><span>导演分享</span></li>
               <li><time>14:20</time><span>短片放映</span></li>
               <li><time>14:40</time><span>海报展览</span></li>
             </ol>
+            <div class="drafts" id="drafts" hidden>
+              <div><h3 data-en="Host’s opening lines">主持人开场词</h3><p id="script"></p></div>
+              <div><h3 data-en="Note for the crew">给场务的消息</h3><p id="message"></p></div>
+            </div>
             <div class="stub" aria-hidden="true"><span>WEEKEND CINEMA</span><i></i></div>
           </div>
         </figure>
 
-        <div class="conversation">
-          <div id="prompt">
-            <p class="voice"><svg aria-hidden="true" class="icon"><use href="#wave"/></svg>你对 Toki 说</p>
-            <blockquote>“两点二十导演才能到。帮我重排流程，三点还得准时结束。”</blockquote>
-            <div class="response">
-              <p class="speaker">AI 想请你决定</p>
-              <h3 tabindex="-1" id="question">前 20 分钟，先做什么？</h3>
-              <div class="options">
-                <button type="button" data-choice="film"><svg class="icon" aria-hidden="true"><use href="#projector"/></svg>先放短片</button>
-                <button type="button" data-choice="gallery"><svg class="icon" aria-hidden="true"><use href="#art"/></svg>先看展览</button>
-              </div>
-            </div>
-          </div>
-          <div id="answer" hidden>
-            <p class="ready"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>流程单已更新</p>
-            <h3 id="result" tabindex="-1" aria-describedby="schedule script message"></h3>
-            <div class="drafts">
-              <div><h4>主持人开场词</h4><p id="script"></p></div>
-              <div><h4>给场务的消息</h4><p id="message"></p></div>
-            </div>
-            <div class="again">
-              <button id="other" type="button"></button>
-              <button id="reset" type="button"><svg aria-hidden="true" class="icon"><use href="#reset-icon"/></svg>重来</button>
-            </div>
-          </div>
-          <p class="note">预设演示，不录音、不发送消息。</p>
-        </div>
       </div>
+      <p class="note" data-en="Scripted demo. Nothing is recorded or sent.">预设演示，不录音、不发送消息。</p>
       <noscript>如果选「先放短片」，导演分享就顺延到 14:20。新的流程单、开场词和场务通知会一起准备好，等你确认。</noscript>
     </div>
   </section>
 
   <section class="value wrap" id="value" aria-labelledby="value-title">
     <div class="value-intro">
-      <p class="kicker"><i></i>我们设想的使用场景</p>
-      <h2 id="value-title">人在现场，<br>工作在电脑上<span>。</span></h2>
-      <p>我们想先服务那些每天都要把现场变化写进方案、排期和清单的人。</p>
+      <p class="kicker"><i></i><span data-en="Who it’s for">我们设想的使用场景</span></p>
+      <h2 id="value-title"><span data-en="Out in the field,">人在现场，</span><br><span data-en="work moves on">工作在电脑上</span><span class="period" data-en=".">。</span></h2>
+      <p data-en="We’re starting with people who turn changes on the ground into proposals, schedules and checklists every day.">我们想先服务那些每天都要把现场变化写进方案、排期和清单的人。</p>
     </div>
     <div class="people">
       <article>
         <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M6 15a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v7a5 5 0 0 0 0 10v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-6a5 5 0 0 0 0-10Z"/><path d="M33 12v3m0 6v3m0 6v3m0 5v3"/><path class="accent" d="M17 21l9 5-9 5z"/></svg>
-        <div><h3>活动负责人</h3><p>一处临时调整，流程单、主持词和团队通知都要跟着改。交代一次，把时间留给现场的观众。</p></div>
+        <div><h3 data-en="Event organizers">活动负责人</h3><p data-en="One change means a new schedule, a revised script and a note for the crew. Explain it once and get back to your guests.">一处临时调整，流程单、主持词和团队通知都要跟着改。交代一次，把时间留给现场的观众。</p></div>
       </article>
       <article>
         <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M8 24v19h36V24M5 19l5-11h32l5 11H5Zm0 0v2a7 6 0 0 0 14 0v-2m0 2a7 6 0 0 0 14 0v-2m0 2a7 6 0 0 0 14 0v-2"/><path class="accent" d="M16 43V32h8v11m7-10h6"/></svg>
-        <div><h3>门店运营</h3><p>巡店时拍下空货架，补一句哪些货明天到。走完几家店，回来就能核对按门店分好的补货清单。</p></div>
+        <div><h3 data-en="Retail teams">门店运营</h3><p data-en="Photograph an empty shelf and mention what’s coming tomorrow. Finish your rounds with a restock list for each store, ready to check.">巡店时拍下空货架，补一句哪些货明天到。走完几家店，回来就能核对按门店分好的补货清单。</p></div>
       </article>
       <article>
         <svg class="line-art" aria-hidden="true" viewBox="0 0 52 52"><path d="M11 6h24l7 7v32H11zM34 6v9h8M18 21h16M18 28h6M18 35h9"/><path class="accent" d="M29 29l4 4 10-11"/></svg>
-        <div><h3>客户经理</h3><p>客户圈出方案里要改的地方，拍下来，再说清哪几条要保留。回到电脑前，直接从审阅新稿开始。</p></div>
+        <div><h3 data-en="Account managers">客户经理</h3><p data-en="Snap a photo of the client’s edits and say which parts to keep. When you get back, a revised proposal is ready for review.">客户圈出方案里要改的地方，拍下来，再说清哪几条要保留。回到电脑前，直接从审阅新稿开始。</p></div>
       </article>
     </div>
   </section>
 
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
-      <p class="kicker"><i></i>为什么值得随身带</p>
-      <h2 id="closing-title">从「回去再做」，<br>到「回去就能看第一稿」<span>。</span></h2>
-      <p>手机也能拍照。Toki 想省下的是拍完之后的事。按住说话，把照片和要求一起交给手头项目里的 AI，省去在相册、消息和文档之间来回切换的工夫。</p>
-      <a href="https://github.com/tokenpartyhub/toki-site/issues/new?title=我想用%20Toki%20做的事&amp;body=我在什么场合离开电脑%0A%0A回到电脑后，我还得做哪些事%0A%0A我希望%20Toki%20帮我完成什么%0A%0A（请只写可以公开的内容）" target="_blank" rel="noopener" class="button">分享你的场景 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-      <small>在 GitHub 公开交流</small>
+      <p class="kicker"><i></i><span data-en="Why carry Toki?">为什么值得随身带</span></p>
+      <h2 id="closing-title"><span data-en="Walk back to a draft,">从「回去再做」，</span><br><span data-en="ready for review">到「回去就能看第一稿」</span><span class="period" data-en=".">。</span></h2>
+      <p data-en="Your phone can take the photo. Toki takes care of what comes next. Hold to talk and your photo and instructions go straight to the project, without jumping between photos, messages and documents.">手机也能拍照。Toki 想省下的是拍完之后的事。按住说话，把照片和要求一起交给手头项目里的 AI，省去在相册、消息和文档之间来回切换的工夫。</p>
+      <a data-en-href="https://github.com/tokenpartyhub/toki-site/issues/new?title=How%20I%20would%20use%20Toki&amp;body=When%20I%20step%20away%20from%20my%20desk%0A%0AWhat%20I%20do%20when%20I%20get%20back%0A%0AWhat%20I%20would%20like%20Toki%20to%20do%0A%0A(Please%20share%20only%20public%20information.)" href="https://github.com/tokenpartyhub/toki-site/issues/new?title=我想用%20Toki%20做的事&amp;body=我在什么场合离开电脑%0A%0A回到电脑后，我还得做哪些事%0A%0A我希望%20Toki%20帮我完成什么%0A%0A（请只写可以公开的内容）" target="_blank" rel="noopener" class="button"><span data-en="Share your use case">分享你的场景</span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <small data-en="Public discussion on GitHub">在 GitHub 公开交流</small>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#top" aria-label="返回页首"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <a class="brand" href="#top" aria-label="返回页首" data-en-aria-label="Back to top"><svg aria-hidden="true"><use href="#toki"/></svg></a>
   <span>by TokenParty</span>
-  <a href="#demo">互动示例</a>
-  <a href="https://tokenpartyhub.github.io/t3-pebble/" target="_blank" rel="noopener">T3 Pebble <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  <a href="#demo" data-en="Try Toki">互动示例</a>
+  <a href="https://tokenpartyhub.github.io/t3-pebble/" data-en-href="https://tokenpartyhub.github.io/t3-pebble/en/" target="_blank" rel="noopener">T3 Pebble <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
   <a href="https://github.com/tokenpartyhub/toki-site" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
 </footer>
 </body>

@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf7">
-  <meta name="description" content="在浏览器里试跑三项从现场口述到验收的任务。用 Toki 记录，在 T3 Pebble 面板核对，让电脑上的 AI 去做。">
+  <meta name="description" content="在浏览器里试跑三项从现场口述到验收的任务。用 Toki 记录，在 T3 Pebble 面板核对，让电脑上的 AI 去做。" data-en-content="Try three sample tasks with Toki and T3 Pebble, then write a brief of your own.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="workflow.css?v=04">
-  <script src="app.js?v=04" defer></script>
-  <title>口述、交办与验收演示 · Toki 托奇</title>
+  <script src="preferences.js?v=1"></script>
+  <link rel="stylesheet" href="workflow.css?v=screen1">
+  <link rel="stylesheet" href="preferences.css?v=1">
+  <script src="app.js?v=screen1" defer></script>
+  <title data-en="From voice note to final check · Toki">口述、交办与验收演示 · Toki 托奇</title>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -23,26 +25,27 @@
   <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
-<a class="skip" href="#demo">跳到演示</a>
+<a class="skip" href="#demo" data-en="Skip to demo">跳到演示</a>
 <header class="wrap">
-  <a class="brand" href="./" aria-label="Toki 首页"><svg aria-hidden="true"><use href="#toki"/></svg></a>
-  <a class="back plain" href="./"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>回到产品页</a>
-  <button class="sibling open-maker"><svg aria-hidden="true" class="icon"><use href="#edit"/></svg>写自己的任务</button>
+  <a class="brand" href="./" data-home aria-label="Toki 首页" data-en-aria-label="Toki home"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <div class="preferences"></div>
+  <a class="back plain" href="./" data-home><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg><span data-en="Back to Toki">回到产品页</span></a>
+  <button class="sibling open-maker"><svg aria-hidden="true" class="icon"><use href="#edit"/></svg><span data-en="Write a brief">写自己的任务</span></button>
 </header>
 <main>
 <section class="demo wrap" id="demo" aria-labelledby="demo-title">
   <div class="heading">
-    <div><div class="micro">01 / WORKFLOW</div><h1 id="demo-title">从一句口述到现场验收。</h1></div>
-    <p>用 Toki 记录，选用 Pebble 面板核对任务。<br>模拟 0.3 的联动方式，不接入设备或真实项目。</p>
+    <div><div class="micro">01 / WORKFLOW</div><h1 id="demo-title" data-en="From voice note to final check.">从一句口述到现场验收。</h1></div>
+    <p><span data-en="Capture an idea on Toki. Review it in Pebble. ">用 Toki 记录，在 Pebble 面板核对任务。</span><br><span data-en="This demo stays in your browser.">网页示例不连接设备或真实项目。</span></p>
   </div>
   <div class="simulator">
     <div class="toolbar">
-      <div role="group" aria-label="选择示例任务" id="scenarios">
-        <button aria-pressed="true" data-case="0">重复下单</button>
-        <button aria-pressed="false" data-case="1">会后跟进</button>
-        <button aria-pressed="false" data-case="2">样机调试</button>
+      <div role="group" aria-label="选择示例任务" data-en-aria-label="Choose an example" id="scenarios">
+        <button aria-pressed="true" data-case="0" data-en="Checkout">重复下单</button>
+        <button aria-pressed="false" data-case="1" data-en="Meeting">会后跟进</button>
+        <button aria-pressed="false" data-case="2" data-en="Audio">样机调试</button>
       </div>
-      <button id="reset" class="plain" aria-label="重新演示"><svg class="icon"><use href="#restart"/></svg><span>重来</span></button>
+      <button id="reset" class="plain" aria-label="重新演示" data-en-aria-label="Restart demo"><svg class="icon"><use href="#restart"/></svg><span data-en="Reset">重来</span></button>
     </div>
     <div class="experience">
       <div class="scene" aria-hidden="true"><div id="device"></div></div>
@@ -51,33 +54,33 @@
         <div id="story" aria-live="polite" aria-atomic="true"></div>
         <div id="controls"></div>
         <div id="feedback" class="status" role="status"></div>
-        <noscript>请打开 JavaScript 来操作演示。你也可以<a href="./">阅读产品故事</a>。</noscript>
+        <noscript>请打开 JavaScript 来操作演示。你也可以<a href="./" data-home>阅读产品故事</a>。</noscript>
       </div>
     </div>
   </div>
 </section>
 <section class="wrap tail">
-  <h2>换成你手头的任务。</h2>
-  <p>写下目标、验收标准和限制，得到一张能复制到 T3 的任务单。内容只在这个标签页里处理。</p>
-  <button class="primary open-maker"><svg aria-hidden="true" class="icon"><use href="#edit"/></svg>写自己的任务</button>
+  <h2 data-en="Try your own task.">换成你手头的任务。</h2>
+  <p data-en="Write a goal, a way to check it and any limits. Copy the brief into T3 when you’re ready. Your text stays in this tab.">写下目标、验收标准和限制，得到一张能复制到 T3 的任务单。内容只在这个标签页里处理。</p>
+  <button class="primary open-maker"><svg aria-hidden="true" class="icon"><use href="#edit"/></svg><span data-en="Write a brief">写自己的任务</span></button>
 </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="./" aria-label="Toki 首页"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <a class="brand" href="./" data-home aria-label="Toki 首页" data-en-aria-label="Toki home"><svg aria-hidden="true"><use href="#toki"/></svg></a>
   <span>by TokenParty</span>
-  <a href="https://tokenpartyhub.github.io/t3-pebble/" target="_blank" rel="noopener">T3 Pebble <svg class="icon"><use href="#external"/></svg></a>
+  <a href="https://tokenpartyhub.github.io/t3-pebble/" data-en-href="https://tokenpartyhub.github.io/t3-pebble/en/" target="_blank" rel="noopener">T3 Pebble <svg class="icon"><use href="#external"/></svg></a>
 </footer>
 <dialog id="maker" aria-labelledby="maker-title">
   <form id="brief" method="dialog" autocomplete="off">
-    <button class="close plain" type="button" aria-label="关闭任务单"><svg class="icon"><use href="#close"/></svg></button>
-    <div class="micro">TOKI / TASK</div>
-    <h2 id="maker-title">给 T3 的任务单</h2>
-    <p>写下做什么、做到哪一步。内容留在本页，复制后由你决定发给谁。</p>
-    <label>现场发生了什么？希望做什么？<textarea name="goal" required rows="3" maxlength="210" placeholder="手机弱网下连续点两次提交，出现了两笔订单。请在测试环境复现并修复。"></textarea></label>
-    <label>你会怎样验收？<textarea name="test" required maxlength="110" rows="2" placeholder="两次提交只生成一笔订单，附复现步骤和测试结果。"></textarea></label>
-    <label>哪些事需要先问你？<input name="limit" maxlength="85" placeholder="例如，改数据库结构或上线前先问我。"></label>
-    <details id="review"><summary>核对任务全文</summary><pre></pre></details>
-    <button class="primary" type="submit"><svg class="icon"><use href="#copy"/></svg>复制任务单</button>
+    <button class="close plain" type="button" aria-label="关闭任务单" data-en-aria-label="Close brief"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="preferences"></div>
+    <h2 id="maker-title" data-en="Your T3 brief">给 T3 的任务单</h2>
+    <p data-en="Describe the task and where the AI should stop. Your text stays here until you choose to copy it.">写下做什么、做到哪一步。内容留在本页，复制后由你决定发给谁。</p>
+    <label><span data-en="What happened? What should the AI do?">现场发生了什么？希望做什么？</span><textarea name="goal" required rows="3" maxlength="210" placeholder="手机弱网下连续点两次提交，出现了两笔订单。请在测试环境复现并修复。" data-en-placeholder="Two taps placed two orders. Reproduce and fix this in staging."></textarea></label>
+    <label><span data-en="How will you check the result?">你会怎样验收？</span><textarea name="test" required maxlength="110" rows="2" placeholder="两次提交只生成一笔订单，附复现步骤和测试结果。" data-en-placeholder="Two taps, one order. Include test results."></textarea></label>
+    <label><span data-en="What needs your approval?">哪些事需要先问你？</span><input name="limit" maxlength="85" placeholder="例如，改数据库结构或上线前先问我。" data-en-placeholder="Ask before going live."></label>
+    <details id="review"><summary data-en="Review the brief">核对任务全文</summary><pre></pre></details>
+    <button class="primary" type="submit"><svg class="icon"><use href="#copy"/></svg><span data-en="Copy brief">复制任务单</span></button>
     <div class="status" role="status" id="maker-status"></div>
   </form>
 </dialog>

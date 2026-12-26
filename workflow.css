@@ -199,3 +199,47 @@ dialog::backdrop {background:#10252080; backdrop-filter:blur(6px)}
   .tail h2 {font-size:26px}
 }
 @media(max-width:360px){.sibling .icon,.back .icon {display:none}}
+header .preferences {margin-left:auto; margin-right:26px}
+header .back {margin-left:0}
+#brief .preferences {margin-left:-8px}
+#brief .close {top:clamp(23px,4vw,36px); right:22px}
+#brief .language {margin-top:0; width:auto}
+#brief label.appearance {margin:0; display:inline-flex}
+#story strong {display:inline-block}
+.report {color:#173d37}
+:lang(en) .counter {font-size:1.03em}
+:lang(en) .shortcuts {font-size:.75em}
+:lang(en) .pebble strong {font-size:1em}
+:lang(en) .heading p {max-width:29em}
+:lang(en) .heading h1 {text-wrap:balance}
+:lang(en) .report {font-size:1em}
+:lang(en) .report h4 {margin:.65em 0}
+[data-theme=dark] .micro {color:#9adcc4}
+[data-theme=dark] #scenarios {background:#172f2b}
+[data-theme=dark] #scenarios [aria-pressed=true] {background:#34534b}
+[data-theme=dark] .scene {background:radial-gradient(#8fcbb923 1px,transparent 1.4px) 50% 50%/18px 18px,linear-gradient(150deg,#26473d,#14332e)}
+[data-theme=dark] .experience {background:#172b26; box-shadow:0 0 0 1px #38514d}
+[data-theme=dark] .progressbar i:not(.done,.current) {background:#425953}
+[data-theme=dark] .progressbar .done {background:#7bd6b8}
+[data-theme=dark] :is(#brief textarea,#brief input,#review pre,.status textarea) {background:#192e29; color:var(--ink); border-color:#49655c}
+[data-theme=dark] :is(textarea,input)::placeholder {color:#a3b7af}
+[data-theme=dark] dialog {border:1px solid var(--fine)}
+[data-theme=dark] dialog::backdrop {background:#030d0cba}
+[data-theme=dark] .sibling {border-color:#77968d}
+[data-theme=dark] #controls .option:hover {background:#304e45}
+[data-theme=dark] #reset:hover {color:var(--ink)}
+@media(max-width:680px) {
+  header .back {display:none}
+  header .preferences {margin-right:10px}
+  #brief .close {right:12px}
+  :lang(en) #scenarios button {padding-inline:11px}
+  :lang(en) .report {font-size:1.1em}
+  .heading br + span::before {content:' '}
+}
+@media(max-width:380px){
+  header .sibling .icon {display:none}
+  header .preferences {margin-right:6px}
+  header .brand svg {width:55px}
+  #scenarios button,:lang(en) #scenarios button {padding-inline:7px}
+  #reset {padding-inline:6px}
+}

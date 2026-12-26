@@ -1,0 +1,35 @@
+:root {color-scheme:light}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --ink:#f3f4eb; --muted:#b6c9c1; --fine:#354c46; --paper:#0d1c1a; --orange:#ff8957;
+}
+.preferences {display:inline-flex; align-items:center; flex:none; gap:4px; color:var(--ink); vertical-align:middle}
+.preferences .language,.preferences .appearance {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  position:relative; cursor:pointer; height:44px; padding:0 9px; border-radius:14px;
+  font-size:14px; line-height:1; letter-spacing:.01em; font-weight:600;
+}
+.preferences .language {min-width:64px}
+.preferences .icon {width:19px; height:19px; stroke-width:1.7}
+.preferences .appearance {min-width:47px; gap:5px}
+.appearance>svg:not(.caret) {display:none}
+[data-appearance=system] .appearance .system,
+[data-appearance=dark] .appearance .dark,
+[data-appearance=light] .appearance .light {display:block}
+.appearance .caret {width:11px; height:11px}
+.appearance select {position:absolute; inset:0; opacity:0; width:100%; height:100%; font:16px system-ui; cursor:pointer}
+.appearance:focus-within {outline:2px solid var(--orange); outline-offset:1px}
+@media(hover:hover){
+  .preferences .language:hover,.preferences .appearance:hover {background:#17443510}
+  [data-theme=dark] :is(.preferences .language,.preferences .appearance):hover {background:#ffffff14}
+  [data-theme=dark] :is(nav a,footer a,.plain,.link):hover {color:#ffae84}
+}
+[data-theme=dark] .skip:focus {background:var(--paper)}
+[data-theme=dark] .button,[data-theme=dark] .primary {color:#102c26; background:#a6efd1}
+@media(hover:hover){
+  [data-theme=dark] :is(.button,.primary):hover {background:#c8ffe7}
+}
+@media(max-width:480px){
+  .preferences {gap:0}
+  .preferences .language,.preferences .appearance {padding-inline:6px}
+}
