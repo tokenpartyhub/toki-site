@@ -2,7 +2,7 @@
 
 Toki 是一台随身 AI 助手。我们想让你拍下眼前的变化，说一句要做什么，就能把工作交给电脑上熟悉项目的 AI。遇到必须由你判断的事，Toki 再来问你。
 
-[了解 Toki](https://tokenpartyhub.github.io/toki-site/) · [体验周末影展互动示例](https://tokenpartyhub.github.io/toki-site/#demo)
+[看 52 秒概念短片《准时开场》](https://tokenpartyhub.github.io/toki-site/?lang=zh#film) · [Watch in English](https://tokenpartyhub.github.io/toki-site/?lang=en#film) · [亲手试试](https://tokenpartyhub.github.io/toki-site/#demo)
 
 [![Toki 随身 AI 助手，产品示意图](assets/toki-r4.jpg)](https://tokenpartyhub.github.io/toki-site/)
 
