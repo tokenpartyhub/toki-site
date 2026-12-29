@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tokenpartyhub.github.io/toki-site/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <script src="preferences.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=cinema52">
+  <script src="preferences.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=inside1">
   <link rel="stylesheet" href="preferences.css?v=1">
   <script src="decision.js?v=screen1" defer></script>
   <script src="film.js?v=2" defer></script>
@@ -48,7 +48,7 @@
     <header class="wrap">
       <a class="brand" href="#top" aria-label="Toki 首页" data-en-aria-label="Toki home"><svg aria-hidden="true"><use href="#toki"/></svg></a>
       <nav aria-label="主导航" data-en-aria-label="Main menu">
-        <a href="#film" data-en="Film">产品短片</a><a href="#demo" data-en="Try Toki">互动示例</a><a href="#origin" data-en="Our story">产品由来</a>
+        <a href="#film" data-en="Film">产品短片</a><a href="#demo" data-en="Try Toki">互动示例</a><a href="engineering.html?lang=zh" data-en-href="engineering.html?lang=en" data-en="Engineering">技术拆解</a>
       </nav>
       <div class="utilities">
         <div class="preferences"></div>
@@ -95,6 +95,7 @@
       <div class="film-error" hidden>
         <span data-en="The film couldn’t load.">影片加载失败。</span>
         <a href="assets/toki-zh.mp4" data-en-href="assets/toki-en.mp4" data-en="Open MP4">直接打开 MP4</a>
+        <a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-film" data-en-href="https://jasonbroker.github.io/tokenhubnow/?lang=en#toki-film" data-en="Lightweight player">切换流畅版</a>
       </div>
       <figcaption id="film-story" hidden data-en="Two minutes to showtime, the director is running twenty minutes late. The organizer photographs the program and asks Toki to keep the 3 pm finish. The computer sends a question to Toki. Choosing the film first moves the director’s talk to 2:20 and updates the host’s intro and crew message. The show starts at two.">离影展开场还有两分钟，导演要晚到二十分钟。负责人拍下流程单，告诉 Toki 三点准时散场。电脑上的 AI 把开场选择发回小屏。负责人点选先放短片，导演分享移到两点二十，主持词和场务消息一起更新。两点，准时开场。</figcaption>
     </figure>
@@ -194,6 +195,15 @@
     </div>
   </section>
 
+  <section class="inside-teaser wrap" aria-labelledby="inside-title">
+    <div>
+      <p class="kicker"><i></i><span data-en="Inside Toki">拆开看 Toki</span></p>
+      <h2 id="inside-title" data-en="What happens after you let go?">松开按键之后，声音去哪了？</h2>
+      <p data-en="Follow a voice note from the microphones to the Mac and back to the speaker. See what happened when the right transcript came in second.">从双麦克风到 Mac 转写，再回到机身扬声器。看看一次实测中，正确答案只排第二时，我们为什么要多留一步确认。</p>
+    </div>
+    <a class="button" href="engineering.html?lang=zh" data-en-href="engineering.html?lang=en"><span data-en="Explore the hardware">硬件与语音技术</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </section>
+
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
       <p class="kicker"><i></i><span data-en="Why carry Toki?">为什么值得随身带</span></p>
@@ -207,6 +217,8 @@
   <a class="brand" href="#top" aria-label="返回页首" data-en-aria-label="Back to top"><svg aria-hidden="true"><use href="#toki"/></svg></a>
   <span>by TokenParty</span>
   <a href="#demo" data-en="Try Toki">互动示例</a>
+  <a href="#origin" data-en="Our story">产品由来</a>
+  <a href="engineering.html?lang=zh" data-en-href="engineering.html?lang=en" data-en="Engineering">技术拆解</a>
   <a href="https://tokenpartyhub.github.io/t3-pebble/" data-en-href="https://tokenpartyhub.github.io/t3-pebble/en/" target="_blank" rel="noopener">T3 Pebble <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
   <a href="https://github.com/tokenpartyhub/toki-site" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
 </footer>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee5">
+  <title data-en="Inside Toki · Hardware, speech recognition and echo control">拆开看 Toki · 硬件、语音识别与回声处理</title>
+  <meta name="description" content="跟着一句口述，看看 Toki 的 ESP32-S3、触控屏、双麦克风和 Mac 怎么配合。附实测、ASR 纠错演示与 AEC 验证方案。" data-en-content="Trace a voice note through Toki’s ESP32-S3, touchscreen, microphones and Mac bridge. Explore a real recognition error, prototype tests and a proposed echo canceller.">
+  <link rel="canonical" href="https://tokenpartyhub.github.io/toki-site/engineering.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://tokenpartyhub.github.io/toki-site/engineering.html?lang=en">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/toki-site/assets/toki-r4.jpg">
+  <meta property="og:title" content="拆开看 Toki · Inside Toki">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script src="preferences.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=inside1">
+  <link rel="stylesheet" href="preferences.css?v=1">
+  <link rel="stylesheet" href="engineering.css">
+  <script src="engineering.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="toki" viewBox="0 -10 380 164"><path fill="currentColor" d="M0 0h122v26H76v119H46V26H0ZM225 -4h28v85l41-41h35l-48 48 51 57h-36l-43-49v49h-28Z"/><circle cx="153" cy="94" r="42" fill="none" stroke="currentColor" stroke-width="27"/><rect x="346" y="40" width="28" height="105" rx="3" fill="currentColor"/><circle cx="360" cy="8" r="16" fill="#f17439"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+  <symbol id="wave" viewBox="0 0 32 24"><path stroke-width="2.8" d="M2 11v2m4-6v10m4-13v16m4-12v8m4-14v20m4-16v12m4-10v8m4-5v2"/></symbol>
+</svg>
+<a class="skip" href="#guide" data-en="Skip to content">跳到正文</a>
+<header class="wrap">
+  <a class="brand" href="./" data-home aria-label="Toki 产品页" data-en-aria-label="Toki product page"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <a class="back link" href="./" data-home><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-en="Product">产品页</span></a>
+  <div class="preferences"></div>
+</header>
+<main id="guide">
+  <div class="wrap lead-in">
+    <div>
+      <p class="kicker"><i></i> INSIDE TOKI &nbsp; / &nbsp; ESP32-S3</p>
+      <h1><span data-en="From your voice">你说的一句话，</span><br><span data-en="to a reply">怎样变成回答</span><span class="period" data-en=".">？</span></h1>
+      <p class="summary" data-en="Hold to talk, release to review. Toki handles capture and playback. A Mac turns your voice into text and connects the project to an AI assistant.">按住说，松开核对。Toki 负责把眼前的画面和声音采下来，再把答案读给你听。Mac 负责转写，连上熟悉项目的 AI。</p>
+      <div class="contents">
+        <a href="#hardware"><b>01</b><span data-en="Hardware">硬件方案</span></a>
+        <a href="#asr"><b>02</b><span data-en="Speech">语音识别</span></a>
+        <a href="#aec"><b>03</b><span data-en="Echo">回声消除</span></a>
+        <a href="#tests"><b>04</b><span data-en="Test log">验证记录</span></a>
+      </div>
+    </div>
+    <figure class="annotated">
+      <div>
+        <img src="assets/toki-r4.jpg" width="1536" height="1024" alt="Toki 机身概念图，左侧触屏，右侧拇指键，底部有摄像头和扬声器" data-en-alt="Toki concept with a screen on the left, a thumb key on the right, and the camera and speaker below">
+        <a href="#screen" aria-label="A 触控屏" data-en-aria-label="A Touch display">A</a>
+        <a href="#audio" aria-label="B 麦克风" data-en-aria-label="B Microphones">B</a>
+        <a href="#camera" aria-label="C 摄像头" data-en-aria-label="C Camera">C</a>
+        <a href="#speaker" aria-label="D 扬声器" data-en-aria-label="D Speaker">D</a>
+      </div>
+      <figcaption data-en="R4 concept · Pick a marker to inspect a component.">R4 外观概念图 · 点字母查看对应外设</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap system-view" id="architecture" aria-labelledby="system-title">
+    <p class="kicker"><i></i> SYSTEM / USB</p>
+    <h2 id="system-title" data-en="One photo, one question, one reply">一张照片、一个问题、一次回传</h2>
+    <p data-en="Both hands are busy at the workbench. A part won’t fit. Instead of moving the photo to a laptop and finding the right thread, ask “Which of these mounting holes should I check?” while the part is still in view.">工作台上，零件对不上孔。手里还拿着零件，却得腾手传照片、找对话。用 Toki 拍下装配位置，补一句「先查哪个孔？」，核对后一起发出。</p>
+    <figure class="topology">
+      <div class="nodes">
+        <div><b>01 &nbsp; / &nbsp; ESP32-S3</b><h3 data-en="Capture &amp; review">采集与预览</h3><span data-en="Camera · Mic · Touch">相机 · 麦克风 · 触屏</span></div>
+        <div class="edge"><span>USB-C</span><i></i><span>JPEG + PCM</span></div>
+        <div><b>02 &nbsp; / &nbsp; MAC</b><h3 data-en="Local bridge">本地桥接</h3><span data-en="Vosk ASR · Inbox">Vosk 转写 · 收件箱</span></div>
+        <div class="edge"><span>MCP</span><i></i><span data-en="Read a record">读取记录</span></div>
+        <div><b>03 &nbsp; / &nbsp; AGENT</b><h3 data-en="Project assistant">项目助手</h3><span data-en="Context · Reply">项目上下文 · 回答</span></div>
+      </div>
+      <figcaption><span aria-hidden="true">↳</span><span data-en="Return path · The agent sends a card through the Mac to Toki’s screen. Tap to request speech from the Mac and play it on Toki.">回程 · 智能体经 Mac 把回答卡片送回 Toki 屏幕。点朗读，Mac 合成语音，Toki 播放。</span></figcaption>
+    </figure>
+    <p class="caveat" data-en="System design. Capture, local transcription and playback were tested separately. The mounting-hole question is an example.">系统设计示意。采集、本机转写和朗读已分段实测。装配提问为使用示例。</p>
+  </section>
+
+  <section class="wrap chapter" id="hardware">
+    <div class="chapter-label">
+      <p class="kicker"><i></i> 01 / HARDWARE</p>
+      <h2 data-en="What fits in a pocket?">手掌里装了什么？</h2>
+      <p data-en="The prototype uses an ESP32-S3 N16R8 with 16 MB of flash and 8 MB of PSRAM. The LCSC Shizhanpai board is our hardware reference. Components can vary by revision.">原型采用 ESP32-S3 N16R8，配备 16 MB Flash 和 8 MB PSRAM。外设以立创·实战派 ESP32-S3 公开设计为参考，板卡版本之间会有差异。</p>
+      <a class="source" href="https://wiki.lckfb.com/zh-hans/szpi-esp32s3/" data-en="Board specifications ↗">立创硬件规格 ↗</a>
+    </div>
+    <dl class="parts">
+      <div id="screen"><dt><b>A</b><span data-en="Touch display">触控屏</span></dt>
+        <dd data-en="A 2-inch ST7789 IPS display uses SPI. Toki draws in portrait at 240 × 320. The reference FT6336 capacitive controller reports taps over I²C. Review a photo, send it or discard it on screen.">2 英寸 ST7789 IPS 彩屏走 SPI，Toki 竖屏显示 240 × 320。参考板用 FT6336 电容触控，通过 I²C 上报触点。拍完就在屏上预览，决定发送或丢弃。</dd></div>
+      <div id="audio"><dt><b>B</b><span data-en="Two microphones">双麦克风</span></dt>
+        <dd data-en="The reference board routes two analog mics into an ES7210 ADC. Toki currently keeps one channel of 16-bit, 16 kHz PCM from the I²S input. Dual-mic beamforming is still untested.">参考板的两路模拟麦克风接入 ES7210 音频 ADC。Toki 当前从 I²S 输入取一路，保存为 16 kHz、16 位单声道 PCM。双麦波束成形还未验证。</dd></div>
+      <div id="camera"><dt><b>C</b><span data-en="Camera">摄像头</span></dt>
+        <dd data-en="Our prototype identified a GC2145 over its camera interface and returned a 320 × 240 JPEG. The reference guide shows a GC0308. The detected part on the test device determines the capture settings.">原型机识别到 GC2145，通过 DVP 采集，实测回传了 320 × 240 的 JPEG。立创入门资料示例用的是 GC0308，采集配置以实机识别结果为准。</dd></div>
+      <div id="speaker"><dt><b>D</b><span data-en="Speaker">扬声器</span></dt>
+        <dd data-en="Toki sends speech over I²S to the ES8311 DAC. The reference circuit uses an NS4150B class-D amplifier and a 1 W speaker. The firmware disables the amplifier after playback.">Toki 通过 I²S 把语音送到 ES8311 做数模转换。参考电路由 NS4150B D 类功放驱动 1 W 扬声器。朗读结束后，固件关闭功放。</dd></div>
+      <div><dt><b>+</b><span data-en="Expansion">扩展接口</span></dt>
+        <dd data-en="Two 5-pin GH1.25 connectors on the reference board expose a shared I²C bus and two configurable GPIO pins for UART or PWM. The QMI8658 motion sensor shares I²C with touch and audio. New accessories need separate tests.">参考板留有两个 GH1.25 五针口。一路共用 I²C，可接传感器。另一路引出两个 GPIO，可配成 UART 或 PWM。板载 QMI8658 六轴传感器与触控、音频共用 I²C。外接配件需另测。</dd></div>
+      <div><dt><b>↔</b><span data-en="Data & storage">传输与存储</span></dt>
+        <dd data-en="USB-C carries power and data to the Mac. A physical key confirms remote capture. The prototype also has a TF card slot and 2.4 GHz Wi-Fi. Storage and wireless pairing still need end-to-end hardware tests.">USB-C 负责供电和连接 Mac。电脑发起采集时，需在设备上按实体键确认。还有 TF 卡槽和 2.4 GHz Wi-Fi，存卡及无线配对仍待完整真机联调。</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap chapter" id="asr">
+    <div class="chapter-label">
+      <p class="kicker"><i></i> 02 / ASR &amp; TTS</p>
+      <h2 data-en="A round trip in four steps">一句话的往返</h2>
+      <p data-en="ASR turns speech into text. TTS turns the reply into speech. Both run on the Mac, keeping the handheld focused on capture and feedback.">自动语音识别（ASR）把声音变成文字，语音合成（TTS）把回答读出来。两件事都交给 Mac，手持端专心采集和反馈。</p>
+    </div>
+    <div>
+      <ol class="path">
+        <li><h3 data-en="Hold to capture">按住采集</h3><p data-en="Press and hold for up to about 12 seconds. Release to preview. You can attach a voice question to a photo and send them together over USB.">按住录音，最长约 12 秒。松开进入预览。可以先拍照再补一句问题，点发送后，照片与语音通过 USB 一起传到 Mac。</p></li>
+        <li><h3 data-en="Transcribe on the Mac">在 Mac 上转写</h3><p data-en="The bridge feeds 16 kHz mono audio into a local Vosk Chinese model. It collects the partial utterances and the final result. The development build can keep alternative transcripts for review.">桥接程序把 16 kHz 单声道音频分块交给本机的 Vosk 中文模型，合并分段识别结果与尾段文字。开发版还能保留多个候选，供人复核。</p></li>
+        <li><h3 data-en="Connect the project">交给项目里的 AI</h3><p data-en="A connected agent can use MCP tools to read a submitted item and return a card. Local transcription works offline. A configured external model can receive text or, if enabled, the image.">接入的智能体可通过 MCP 工具读取已提交记录，再把回答作为卡片发回。转写能在本地离线完成。配置外部模型后，文字可发给该服务，图片需另行启用。</p></li>
+        <li><h3 data-en="Tap to listen">点一下，听回答</h3><p data-en="Tap Read aloud. macOS synthesizes the reply. The bridge sends PCM in chunks, and Toki plays it through the onboard speaker.">点「朗读」，macOS 把文字合成为语音，桥接程序分块回传 PCM，Toki 经机身扬声器播放。</p></li>
+      </ol>
+      <div class="choice-test" id="transcript">
+        <div class="scope"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg> VOSK / ZH &nbsp; · &nbsp; <span data-en="Offline test">离线测试</span></div>
+        <h3 id="choose-title" data-en="Which transcript would you send?">你会把哪句话交给 AI？</h3>
+        <p data-en="The synthesized Mandarin request meant “Make a drawing first, don’t print.” These were the first two recognition results. Pick one to inspect it.">把「先出图，别打印」合成为中文语音，送去转写。前两个候选只差一个字，选一条看看。</p>
+        <div class="candidates" role="group" aria-labelledby="choose-title">
+          <button type="button" aria-pressed="false" data-choice="0"><b>01</b><span lang="zh-CN">先出<mark>除</mark>别打印</span><small data-en="“Remove”">候选一</small></button>
+          <button type="button" aria-pressed="false" data-choice="1"><b>02</b><span lang="zh-CN">先出<mark>图</mark>别打印</span><small data-en="“Drawing”">候选二</small></button>
+        </div>
+        <div class="response" role="status" aria-live="polite">
+          <p data-en="Replay of an offline test. No audio is recorded and nothing is sent.">这是一次离线测试的回放。网页不会录音，也不会提交任务。</p>
+          <p hidden data-en="The first result used 除, meaning “remove.” The request to draw has gone missing. Try the other candidate or record again on the device.">排名第一的「除」让出图的指令丢了。换个候选试试。设备上也可以选择重说。</p>
+          <p hidden data-en="The second result recovered 图, the drawing. The development flow still asks you to verify the project and original question before a long press to send. This demo stops here.">第二条保留了「图」，也保留了「别打印」。开发版还会让你核对项目与原题，最后长按才发送。网页演示到此为止。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="aec">
+    <div class="chapter-label">
+      <p class="kicker"><i></i> 03 / ECHO CONTROL</p>
+      <h2 data-en="Can it hear itself?">它会听见自己吗？</h2>
+      <p data-en="A nearby microphone picks up both your voice and the speaker. The prototype takes turns. Talking over a reply will need a separate echo-cancellation path.">扬声器离麦克风很近，麦克风可能把设备自己的回答也录进去。原型先把录放分开。要想中途插话，还得处理扬声器回声。</p>
+      <a class="source" href="https://wiki.lckfb.com/zh-hans/szpi-esp32s3/beginner/introduction.html" data-en="LCSC reference circuit ↗">立创回采电路 ↗</a>
+      <a class="source" href="https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/audio_front_end/README.html" data-en="Espressif audio front end ↗">乐鑫声学前端 ↗</a>
+    </div>
+    <div>
+      <div class="modes" role="group" aria-label="选择音频路径" data-en-aria-label="Select an audio path">
+        <button type="button" data-mode="listen" aria-pressed="true" data-en="Record">当前录音</button>
+        <button type="button" data-mode="play" aria-pressed="false" data-en="Play back">当前朗读</button>
+        <button type="button" data-mode="duplex" aria-pressed="false" data-en="Proposed AEC">全双工设想</button>
+      </div>
+      <figure class="signal" data-mode="listen">
+        <div class="circuit" aria-hidden="true">
+          <div class="lane in"><span data-en="Mics">麦克风</span><i></i><span>ES7210</span><i></i><span class="to-asr">ASR</span></div>
+          <div class="feedback"><span data-en="DAC signal → MIC3">DAC 回采 → MIC3</span></div>
+          <div class="lane out"><span data-en="Speaker">扬声器</span><i></i><span>ES8311</span><i></i><span>TTS</span></div>
+        </div>
+        <figcaption aria-live="polite">
+          <p data-en="Recording · Input only. The amplifier is off, and the firmware keeps a single microphone channel for speech recognition.">录音中 · 只开输入。功放关闭，固件保留一路麦克风信号，交给语音识别。</p>
+          <p hidden data-en="Reading aloud · Output only. The speaker plays the Mac’s reply. Toki is not listening for a new instruction.">朗读中 · 只开输出。扬声器播放 Mac 合成的回答，这时不会收下一条口令。</p>
+          <p hidden data-en="Proposed · Capture the playback reference alongside both mics, then suppress the estimated echo before ASR. This requires simultaneous recording and playback.">待验证 · 同步采集双麦及播放参考信号，先做声学回声消除（AEC），再把净化后的声音送去识别。需要同时支持录放。</p>
+        </figcaption>
+      </figure>
+      <div class="explain">
+        <h3 data-en="Today · Push to talk">已实现 · 按住说话，分时录放</h3>
+        <p data-en="The I²S driver opens for input or output, one at a time. The amp shuts down at the end of playback. This avoids recording the device’s own speech during playback, but offers no hands-free interruption.">I²S 驱动每次只开接收或发送，朗读结束就关功放。这样能避开播放期间把自己的声音收进去，代价是不能边听边插话。</p>
+        <h3 data-en="Next test · Acoustic echo cancellation">待验证 · 真正的声学回声消除</h3>
+        <p data-en="On the reference board the DAC signal splits. One copy goes to the amplifier. The other returns to the ES7210’s MIC3 input. This electrical copy tells an echo canceller what the speaker was asked to play.">立创参考板把 DAC 输出分成两路，一路去功放，另一路接回 ES7210 的 MIC3。回采提供了一份干净的播放参考，让算法知道扬声器正在播什么。</p>
+        <p data-en="First verify the board revision, channel order and delay. Then align both microphone channels with the reference. A candidate ESP-SR front end can estimate how playback reaches the microphones and subtract that estimate before recognition.">先核对实机回采接线、通道顺序和延迟，再把两路麦克风与参考信号按采样时间对齐。可用 ESP-SR 声学前端估计播放声音经机壳、空气和桌面到达麦克风的部分，把估计出的回声从收音中减掉，再做识别。</p>
+        <p data-en="Compare speaker-only, user-only and overlapping speech at several volumes. Count false transcripts, measure residual echo and check that the user’s first word survives interruptions.">验证时要分别测只播报、只说话和双方同时说话。换几个播放音量，统计误转写、残余回声和插话时第一个字有没有被吞掉。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="tests">
+    <div class="chapter-label"><p class="kicker"><i></i> 04 / TEST LOG</p>
+      <h2 data-en="What we’ve verified">哪一步跑通了？</h2>
+      <a class="source" href="https://github.com/tokenpartyhub/toki-site/blob/main/TESTS.md" data-en="Full test log (Chinese) ↗">完整实测记录 ↗</a>
+      <a class="source" href="https://github.com/tokenpartyhub/toki-site/blob/main/TRIAL.md" data-en="Field trial plan (Chinese) ↗">与手机对照的测试计划 ↗</a>
+    </div>
+    <div class="log">
+      <article><h3 data-en="0.2 · On the device">0.2 · 原型实测</h3><p data-en="The Mac received 31,232 samples in 1.952 seconds and produced a nonempty transcript. A photo and speech playback also worked. Recognition accuracy has yet to be measured.">Mac 收到 31,232 个样本，对应 1.952 秒语音，本地转写有文字。照片回传与语音朗读也已跑通。尚未评测识别准确率。</p></article>
+      <article><h3 data-en="0.3 · Live question over USB">0.3 · 真实会话与 USB</h3><p data-en="A question in T3 Code changed Toki’s counter from 0 to 1. A reply on the Mac cleared it. Only the count was sent to the device.">T3 Code 发出真实问题，Toki 待答数从 0 到 1。人在 Mac 回答后，设备回到 0。当时传到机身的是数量。</p></article>
+      <article><h3 data-en="0.4 · Offline development tests">0.4 · 开发版离线测试</h3><p data-en="47 automated tests passed in a simulated environment. A real person answering a live thread from Toki, exactly once, still needs a hardware trial.">模拟环境通过了 47 项自动化测试。真人在 Toki 上核对并回答、原会话恰好收到一次正确回复，还要做完整实机验证。</p></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./" data-home aria-label="Toki 产品页" data-en-aria-label="Toki product page"><svg aria-hidden="true"><use href="#toki"/></svg></a>
+  <span>by TokenParty</span>
+  <a href="./?lang=zh#demo" data-en-href="./?lang=en#demo" data-en="Try Toki">产品演示</a>
+  <a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki" data-en-href="https://jasonbroker.github.io/tokenhubnow/?lang=en#toki" data-en="Portfolio">作品集</a>
+  <a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
+</footer>
+</body>
+</html>

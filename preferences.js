@@ -58,7 +58,7 @@ const toki = (() => {
       button.lang = pick("en", "zh-CN");
       button.querySelector("span").textContent = pick("EN", "中文");
       button.title = pick("Switch to English", "切换到中文");
-      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-label", button.querySelector("span").textContent + " · " + button.title);
       const menu = group.querySelector("select");
       const label = pick("外观", "Appearance");
       menu.setAttribute("aria-label", label);

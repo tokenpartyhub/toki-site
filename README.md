@@ -6,6 +6,12 @@ Toki 是一台随身 AI 助手。我们想让你拍下眼前的变化，说一�
 
 [![Toki 随身 AI 助手，产品示意图](assets/toki-r4.jpg)](https://tokenpartyhub.github.io/toki-site/)
 
+## 走进 Toki
+
+[硬件与语音技术](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh) · [Inside Toki](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=en) · [测试记录](TESTS.md)
+
+从触屏、摄像头和双麦克风出发，跟一句话走完 Mac 本地转写、候选复核与扬声器回放。切换信号图可对照原型的分时录放，以及利用播放回采做声学回声消除的试验方案。
+
 ## 一张照片之后
 
 我们在工作台前和 AI 一起做产品时发现，一张随手拍的照片能把几轮文字没说清的事讲明白。可要让 AI 接着做，还得传图、找对话、再交代一次。等人离开电脑，任务又可能停在一句没看到的追问上。
